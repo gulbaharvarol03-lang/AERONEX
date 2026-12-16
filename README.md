@@ -18,7 +18,7 @@ Bakım kayıtlarındaki tekrarlayan arıza sinyallerini belirleyerek parça loji
 Python 3.11 önerilir. `pip install -r requirements.txt` ardından `streamlit run app.py`.
 
 ## Durum ve sınırlar
-Geliştirme aşamasındadır. Sentetik veriler kullanılacaktır. Sistem kesin arıza teşhisi, uçuşa elverişlilik veya uçuşa devam kararı vermez. Özgünlük ve gerçek dünya performansı henüz doğrulanmamıştır.
+Geliştirme aşamasındadır. Gerçek, izlenebilir veriler önceliklidir. Sentetik veri ancak açık ekip onayıyla kullanılabilir. Ayrıntılar: [veri politikası](data/README.md). Sistem kesin arıza teşhisi, uçuşa elverişlilik veya uçuşa devam kararı vermez. Özgünlük ve gerçek dünya performansı henüz doğrulanmamıştır.
 
 ## Ekip çalışması
 Değişiklikleri feature branch ve pull request üzerinden paylaşın.
