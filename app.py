@@ -32,6 +32,32 @@ with stock:
             st.dataframe(result["by_model_jasc_component"])
         except Exception as e:
             st.error(str(e))
+    st.subheader("Tedarikçi envanteri eşleştirme")
+    st.caption("Yalnızca birebir parça numarası eşleşmesi; teknik uygunluk veya stok teyidi değildir.")
+    candidates=st.file_uploader("AeroRepeat geçmiş parça adayları CSV",type="csv",key="inventory_candidates")
+    inventory=st.file_uploader("Tedarikçi envanteri CSV (part_number, qty, condition)",type="csv",key="inventory_source")
+    import hashlib
+    inv_digest=tuple(hashlib.sha256(x.getbuffer()).hexdigest() if x is not None else None for x in (candidates,inventory))
+    if st.session_state.get("inventory_digest") != inv_digest:
+        st.session_state.pop("inventory_result",None)
+        st.session_state["inventory_digest"]=inv_digest
+    if st.button("Envanteri eşleştir",disabled=candidates is None or inventory is None):
+        st.session_state.pop("inventory_result",None)
+        try:
+            from modules.inventory_match import match_inventory
+            candidates.seek(0)
+            inventory.seek(0)
+            c=pd.read_csv(candidates,dtype=str,keep_default_na=False)
+            i=pd.read_csv(inventory,dtype=str,keep_default_na=False)
+            st.session_state["inventory_result"]=match_inventory(c,i)
+        except Exception as e:
+            st.error(str(e))
+    if "inventory_result" in st.session_state:
+        matches=st.session_state["inventory_result"]
+        st.metric("Envanter eşleşme satırı",len(matches))
+        st.dataframe(matches.head(1000))
+        st.download_button("Envanter eşleşmeleri CSV",matches.to_csv(index=False),"inventory_matches.csv")
+        st.warning("Listelenen stoklar doğrulanmamıştır. Operasyonel transfer önerisi kapalıdır.")
 with slot:
     import hashlib
     st.write("Gözlenen yerde kalış aralıkları, onaylı bakım penceresi değildir.")
