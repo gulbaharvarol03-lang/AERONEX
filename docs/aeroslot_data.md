@@ -17,3 +17,15 @@
 2. `TAIL_NUM`, `DEP_TIME` veya `ARR_TIME` değeri eksik olan satırlar çıkarılır.
 3. Varış saati kalkış saatinden küçük görünen gece yarısı geçişli uçuşlara `+1 gün` eklenir.
 4. Ardışık uçuş çiftleri yalnızca aynı uçak (`TAIL_NUM`) için önceki varış havalimanı ile sonraki kalkış havalimanı eşleştiğinde (`prev_dest == ORIGIN`) ve yerde kalış süresi `>= 0` dakika olduğunda hesaba katılır.
+
+## Düzeltme dalı — 18 Aralık 2026
+Önceki gece yarısı varsayımı artık kullanılmaz. CRS_DEP_TIME ve işaretli DEP_DELAY ile yerel kalkış tarihi yeniden kurulur; DEP_TIME ile karşılaştırılır. Havalimanı IANA saat dilimi ile UTC'ye dönüştürülür. ACTUAL_ELAPSED_TIME ile UTC varış hesaplanır ve DEST yerel ARR_TIME ile karşılaştırılır. Belirsiz DST saatleri, geçersiz HHMM, bilinmeyen saat dilimleri ve tutarsız kayıtlar kabul edilmez. Zamanı geçersiz bilinen uçakların tüm kayıtları ihtiyatlı biçimde dışlanır; çakışan uçuşlar da dışlanır. Bu seçim örneklem yanlılığı yaratabilir. 2400 gece yarısı olarak işlenir.
+
+### Çalıştırma
+`python -m modules.aeroslot data/raw/2025_12.csv --timezones data/raw/airport_timezones.csv --output data/processed/aeroslot.csv`
+
+Saat dilimi dosyası airport,timezone sütunlarına sahip, kaynağı belgelenmiş IANA eşlemesi olmalıdır. Kaynak BTS: https://www.transtats.bts.gov/ . Kaggle aynasının tam URL'si ve ham dosya henüz bağımsız doğrulanmamıştır. DEP_DELAY ve ACTUAL_ELAPSED_TIME alanları da gereklidir; eksikse program durur. Ham dosya, eşleme kaynağı, SHA256, kayıt sayıları ve gerçek analiz çıktıları doğrulama öncesi kaydedilmelidir.
+
+Çıktı CSV ve JSON denetim özeti üretir. Eksik uçuşlar, veri kapsamı dışında kalan uçuşlar ve filtrelenen kayıtlar nedeniyle gözlenen ardışıklık gerçek kesintisiz yerde kalışı garanti etmez. Yerde kalış onaylı bakım penceresi değildir. Bakım personeli, kapasite, parça ve gelecekteki uçuş planı bulunmadığından optimizasyon tamamlanmamıştır.
+
+Mevcut birim testi korunmuştur; yeni zaman dönüşümü testleri ve gerçek veri çalıştırması henüz doğrulanmamıştır. Bu dal taslak olarak tutulmalıdır.
