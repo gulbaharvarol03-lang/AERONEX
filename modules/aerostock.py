@@ -8,7 +8,7 @@ def load_sdr_data(csv_path: str | Path) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"SDR veri dosyası bulunamadı: {path}")
 
-    df = pd.read_csv(path, low_memory=False)
+    df = pd.read_csv(path, dtype=str, low_memory=False)
     df.columns = [c.strip() for c in df.columns]
     return df
 
@@ -24,7 +24,9 @@ def _clean_series(series: pd.Series) -> pd.Series:
 
 def _find_col(df: pd.DataFrame, candidates: list[str]) -> str | None:
     """Find the first matching column name (case-insensitive)."""
-    lower_map = {c.lower(): c for c in df.columns}
+    lower_map = {c.strip().lower(): c for c in df.columns}
+    if len(lower_map) != len(df.columns):
+        raise ValueError("Ambiguous duplicate column names")
     for name in candidates:
         if name.lower() in lower_map:
             return lower_map[name.lower()]
