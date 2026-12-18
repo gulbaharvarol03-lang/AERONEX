@@ -9,7 +9,7 @@ st.set_page_config(page_title="AERONEX", layout="wide")
 st.title("AERONEX")
 st.caption("Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.")
 st.info("Araştırma prototipi. Yalnızca gerçek kaynak verisi yükleyin. Operasyonel bakım kararı vermez.")
-repeat, stock, slot = st.tabs(["AeroRepeat","AeroStock","AeroSlot"])
+repeat, stock, slot, overview = st.tabs(["AeroRepeat","AeroStock","AeroSlot","Genel değerlendirme"])
 with repeat:
     st.write("Geçmiş rapor benzerliği; arıza teşhisi değildir.")
     f=st.file_uploader("Ön işlenmiş FAA SDR CSV",type="csv",key="repeat")
@@ -116,3 +116,11 @@ with slot:
         st.download_button("Aralıklar CSV",pairs.to_csv(index=False),"intervals.csv")
     st.warning("Doğrulanmış görev ve kaynak verisi bulunmadığından bakım ataması kapalıdır.")
     st.json(optimize([],{}))
+
+with overview:
+    st.header("Araştırma sonuçları")
+    st.caption("Oturumdaki bağımsız analizlerin özeti. Ortak uçak/parça/görev uygunluğu doğrulanmış değildir.")
+    for key,label in [("repeat_result","Benzer rapor çiftleri"),("repeat_parts","Geçmiş parça adayları"),("inventory_result","Tedarikçi eşleşme satırları"),("slot_pairs","Gözlenen yerde kalış aralıkları")]:
+        value=st.session_state.get(key)
+        st.metric(label, len(value) if value is not None else "Henüz analiz yok")
+    st.warning("Bakım ve lojistik ataması kapalı: doğrulanmış görev, teknik uygunluk, stok, teslimat ve kaynak kapasitesi gereklidir.")
