@@ -13,13 +13,31 @@ repeat, stock, slot = st.tabs(["AeroRepeat","AeroStock","AeroSlot"])
 with repeat:
     st.write("Geçmiş rapor benzerliği; arıza teşhisi değildir.")
     f=st.file_uploader("Ön işlenmiş FAA SDR CSV",type="csv",key="repeat")
+    import hashlib
+    repeat_digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("repeat_digest") != repeat_digest:
+        for key in ("repeat_result","repeat_parts","inventory_result"):
+            st.session_state.pop(key,None)
+        st.session_state["repeat_digest"]=repeat_digest
     if f and st.button("Benzerlik analizi"):
+        for key in ("repeat_result","repeat_parts","inventory_result"):
+            st.session_state.pop(key,None)
         try:
+            from modules.stock_link import link
+            f.seek(0)
             result=analyze(f)
-            st.dataframe(result)
-            st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
+            f.seek(0)
+            reports=pd.read_csv(f,dtype=str,low_memory=False)
+            parts=link(reports,result)
+            st.session_state["repeat_result"]=result
+            st.session_state["repeat_parts"]=parts
         except Exception as e:
             st.error(str(e))
+    if "repeat_result" in st.session_state:
+        result=st.session_state["repeat_result"]
+        st.dataframe(result.head(1000))
+        st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
+        st.download_button("Geçmiş parça adayları CSV",st.session_state["repeat_parts"].to_csv(index=False),"stock_candidates.csv")
 with stock:
     st.write("Parça bildirim sıklığı stok talebi değildir.")
     f=st.file_uploader("FAA SDR CSV",type="csv",key="stock")
@@ -37,17 +55,21 @@ with stock:
     candidates=st.file_uploader("AeroRepeat geçmiş parça adayları CSV",type="csv",key="inventory_candidates")
     inventory=st.file_uploader("Tedarikçi envanteri CSV (part_number, qty, condition)",type="csv",key="inventory_source")
     import hashlib
-    inv_digest=tuple(hashlib.sha256(x.getbuffer()).hexdigest() if x is not None else None for x in (candidates,inventory))
+    auto_parts=st.session_state.get("repeat_parts") if candidates is None else None
+    inv_digest=tuple(hashlib.sha256(x.getbuffer()).hexdigest() if x is not None else None for x in (candidates,inventory))+(hashlib.sha256(auto_parts.to_csv(index=False).encode()).hexdigest() if auto_parts is not None else None,)
     if st.session_state.get("inventory_digest") != inv_digest:
         st.session_state.pop("inventory_result",None)
         st.session_state["inventory_digest"]=inv_digest
-    if st.button("Envanteri eşleştir",disabled=candidates is None or inventory is None):
+    if st.button("Envanteri eşleştir",disabled=(candidates is None and auto_parts is None) or inventory is None):
         st.session_state.pop("inventory_result",None)
         try:
             from modules.inventory_match import match_inventory
-            candidates.seek(0)
             inventory.seek(0)
-            c=pd.read_csv(candidates,dtype=str,keep_default_na=False)
+            if candidates is not None:
+                candidates.seek(0)
+                c=pd.read_csv(candidates,dtype=str,keep_default_na=False)
+            else:
+                c=auto_parts.copy()
             i=pd.read_csv(inventory,dtype=str,keep_default_na=False)
             st.session_state["inventory_result"]=match_inventory(c,i)
         except Exception as e:
