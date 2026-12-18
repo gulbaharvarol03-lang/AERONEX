@@ -3,7 +3,10 @@ import pandas as pd
 
 def summarize(intervals, candidates):
     tails = candidates['tail'].dropna().unique()
-    subset = intervals.loc[intervals['Tail_Number'].isin(tails)].copy()
+    columns = [c for c in ('TAIL_NUM', 'Tail_Number') if c in intervals]
+    if len(columns) != 1:
+        raise ValueError('Expected exactly one aircraft tail column')
+    subset = intervals.loc[intervals[columns[0]].isin(tails)].copy()
     minutes = pd.to_numeric(subset['ground_time_min'], errors='raise')
     if minutes.isna().any() or (minutes < 0).any():
         raise ValueError('Invalid interval duration')
