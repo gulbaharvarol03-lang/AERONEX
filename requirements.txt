@@ -4,3 +4,5 @@ plotly>=5.24,<7
 pytest>=8,<10
 scikit-learn>=1.5,<2
 numpy>=1.26,<3
+ortools>=9.10,<10
+tzdata
