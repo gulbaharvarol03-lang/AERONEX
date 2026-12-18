@@ -25,7 +25,11 @@ def _utc(local, airports, zones):
 
 def load_flights(csv_path, timezone_path):
     """Require documented airport/IANA timezone mapping; never guess unknown zones."""
-    df = pd.read_csv(csv_path, usecols=lambda c: c in REQUIRED_COLUMNS, low_memory=False)
+    aliases = {"FlightDate":"FL_DATE","Tail_Number":"TAIL_NUM","Origin":"ORIGIN","Dest":"DEST","CRSDepTime":"CRS_DEP_TIME","DepTime":"DEP_TIME","ArrTime":"ARR_TIME","DepDelay":"DEP_DELAY","ActualElapsedTime":"ACTUAL_ELAPSED_TIME","Cancelled":"CANCELLED","Diverted":"DIVERTED"}
+    df = pd.read_csv(csv_path, usecols=lambda c: c in REQUIRED_COLUMNS or c in aliases, low_memory=False)
+    df = df.rename(columns=aliases)
+    if df.columns.duplicated().any():
+        raise ValueError("Ambiguous duplicate BTS column aliases")
     missing = set(REQUIRED_COLUMNS) - set(df.columns)
     if missing:
         raise ValueError(f"Missing BTS columns: {sorted(missing)}")
