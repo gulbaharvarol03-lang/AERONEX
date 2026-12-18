@@ -29,3 +29,6 @@ Saat dilimi dosyası airport,timezone sütunlarına sahip, kaynağı belgelenmi�
 Çıktı CSV ve JSON denetim özeti üretir. Eksik uçuşlar, veri kapsamı dışında kalan uçuşlar ve filtrelenen kayıtlar nedeniyle gözlenen ardışıklık gerçek kesintisiz yerde kalışı garanti etmez. Yerde kalış onaylı bakım penceresi değildir. Bakım personeli, kapasite, parça ve gelecekteki uçuş planı bulunmadığından optimizasyon tamamlanmamıştır.
 
 Mevcut birim testi korunmuştur; yeni zaman dönüşümü testleri ve gerçek veri çalıştırması henüz doğrulanmamıştır. Bu dal taslak olarak tutulmalıdır.
+
+## Yüklenen Aralık 2025 dosyasının ölçülen denetimi
+Kullanıcı tarafından yüklenen BTS isimli ZIP, 30.334.743 bayt sıkıştırılmış CSV üyesi ve 264.519.889 bayt açılmış CSV içerir. ZIP SHA256: a2af96d186bc9997fef47382b8589198281c9a722286d88f30032af8ee7dcd0f. Kaynak sunucuyla hash karşılaştırması yapılmamıştır. Tarihler 2025-12-01–2025-12-31. Toplam 582304 kayıt, 9001 iptal, 1379 yönlendirme, 571924 normal tamamlanan kayıt. Ham kapsamda 5729 benzersiz tescil ve 343 havalimanı. Seçilen 11 sütunda tamamlanan kayıtlarda eksik değer yok. Resmi CSV CamelCase sütunları için alias desteği eklendi. Bu sayılar UTC dönüşümü öncesi denetimdir; yerde kalış sonuçları değildir. Saat dilimi eşlemesi ve testler beklenmektedir.
