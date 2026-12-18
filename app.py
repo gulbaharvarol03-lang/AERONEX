@@ -26,7 +26,7 @@ with stock:
     if f and st.button("Parça analizi"):
         try:
             from modules.aerostock import analyze_parts
-            result=analyze_parts(pd.read_csv(f,low_memory=False))
+            result=analyze_parts(pd.read_csv(f,dtype=str,low_memory=False))
             st.json(result["summary"])
             st.dataframe(result["by_model_jasc"])
             st.dataframe(result["by_model_jasc_component"])
