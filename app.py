@@ -33,16 +33,38 @@ with stock:
         except Exception as e:
             st.error(str(e))
 with slot:
+    import hashlib
     st.write("Gözlenen yerde kalış aralıkları, onaylı bakım penceresi değildir.")
-    f=st.file_uploader("BTS uçuş CSV",type="csv",key="slot")
-    if f and st.button("Yerde kalış analizi"):
+    f=st.file_uploader("BTS uçuş CSV veya ZIP",type=["csv","zip"],key="slot")
+    digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("slot_digest") != digest:
+        st.session_state.pop("slot_pairs",None)
+        st.session_state.pop("slot_audit",None)
+        st.session_state["slot_digest"]=digest
+    if f is not None and st.button("Yerde kalış analizi"):
+        st.session_state.pop("slot_pairs",None)
+        st.session_state.pop("slot_audit",None)
         try:
-            flights=load_flights(f,Path("data/reference/airport_timezones.csv"))
-            pairs=compute_turnarounds(flights)
-            st.json(summarize_turnarounds(pairs))
-            st.dataframe(pairs.head(1000))
-            st.download_button("Aralıklar CSV",pairs.to_csv(index=False),"intervals.csv")
+            f.seek(0)
+            zones=Path(__file__).resolve().parent / "data/reference/airport_timezones.csv"
+            if f.name.lower().endswith(".zip"):
+                import zipfile
+                with zipfile.ZipFile(f) as archive:
+                    members=[m for m in archive.infolist() if m.filename.lower().endswith(".csv") and not m.is_dir()]
+                    if len(members)!=1 or members[0].file_size>500_000_000:
+                        raise ValueError("ZIP tek CSV içermeli ve açılmış CSV 500 MB altında olmalı.")
+                    with archive.open(members[0]) as source:
+                        flights=load_flights(source,zones)
+            else:
+                flights=load_flights(f,zones)
+            st.session_state["slot_pairs"]=compute_turnarounds(flights)
+            st.session_state["slot_audit"]=flights.attrs["audit"]
         except Exception as e:
             st.error(str(e))
+    if "slot_pairs" in st.session_state:
+        pairs=st.session_state["slot_pairs"]
+        st.json({**st.session_state["slot_audit"],**summarize_turnarounds(pairs)})
+        st.dataframe(pairs.head(1000))
+        st.download_button("Aralıklar CSV",pairs.to_csv(index=False),"intervals.csv")
     st.warning("Doğrulanmış görev ve kaynak verisi bulunmadığından bakım ataması kapalıdır.")
     st.json(optimize([],{}))
