@@ -1,0 +1,4 @@
+ad_id,effective_date,publication_date,ata,model_scope,task,conditional,labor_hours,estimated_parts_usd,estimated_total_usd,elapsed_minutes,source_url,optimization_ready
+2025-15-01,2025-08-25,2025-07-21,53,737-600/700/700C/800/900/900ER,Fuselage inspection cycle,false,9,0,765,,https://www.govinfo.gov/content/pkg/FR-2025-07-21/html/2025-13595.htm,false
+2025-19-12,2025-11-06,2025-10-02,32,737-600/700/700C/800/900/900ER,Inspection or records review,false,2,0,170,,https://www.govinfo.gov/content/pkg/FR-2025-10-02/html/2025-19392.htm,false
+2025-19-12,2025-11-06,2025-10-02,32,737-600/700/700C/800/900/900ER,Outer cylinder replacement per cylinder,true,62,265000,270270,,https://www.govinfo.gov/content/pkg/FR-2025-10-02/html/2025-19392.htm,false

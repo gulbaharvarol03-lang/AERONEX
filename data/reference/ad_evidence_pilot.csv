@@ -1,0 +1,6 @@
+document_id,status,effective_date,aircraft_scope,task,estimated_labor_hours,estimate_type,elapsed_minutes,source_url,eligible_for_dec2025_replay
+2026-20-14,final,2026-11-23,"Certain 737-600/700/700C/800/900/900ER per bulletin",Horizontal stabilizer freeplay measurement,,unknown,,https://www.federalregister.gov/documents/full_text/html/2026/10/19/2026-21333.html,false
+2026-25-07,final_request_for_comments,,Certain A318/A319/A320/A321 variants,Repetitive visual inspection and special detailed inspection,,unknown,,https://www.federalregister.gov/documents/full_text/html/2026/12/14/2026-25320.html,false
+2025-22629,publication_status_unverified,,Applicability requires full text,Inspection or maintenance records review retained,2,FAA estimated work-hours,,https://public-inspection.federalregister.gov/2025-22629.pdf,false
+2025-22629,publication_status_unverified,,Applicability requires full text,Inspection or maintenance records review new,2,FAA estimated work-hours,,https://public-inspection.federalregister.gov/2025-22629.pdf,false
+2025-22629,publication_status_unverified,,Applicability requires full text,Conditional escape slide assembly replacement,1,FAA upper bound work-hours,,https://public-inspection.federalregister.gov/2025-22629.pdf,false
