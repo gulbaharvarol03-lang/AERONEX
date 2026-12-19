@@ -178,6 +178,10 @@ Kalıcı depolama veya `beforeunload` kodu uygulanmadı.
 
 **Öneri:** Varsayılan olarak kalıcı depolama yapmamak, yenileme öncesi uyarıyı ve özellikle BOM'lu CSV indirmelerini öne çıkarmak. İsteğe bağlı oturum dosyası özelliği ancak kullanıcı açıkça onay verirse ve saklama/erişim politikası belgelenirse değerlendirilebilir.
 
+### Önerilen karar
+
+Kalıcı depolama gerektirmeyen, indirme odaklı yaklaşım öne çıkan öneridir: sonuçları CSV olarak indirmeyi öne çıkarmak ve ek olarak yenileme öncesi uyarı göstermek. Bu karar bu PR'da uygulanmamıştır; ayrı bir görev olarak ele alınacaktır.
+
 ## 9. Gerçek veri regresyonu
 
 ### 9.1 Ana metrikler
@@ -226,7 +230,7 @@ Ekran görüntüleri `docs/screenshots_final/` altındadır: `01-initial.png` ü
 
 - Sayfa yenileme kalıcılığı uygulanmadı; bölüm 8'deki öneri bekliyor.
 - Placeholder listesi gözlemlenen gerçek SDR değerlerine dayanır; yeni bilinmeyen varyantlar için veri kalitesi izlemi gerekebilir.
-- Sentetik fixture'lı üç eski test bu görevde çalıştırılmadı; tam suite yerine izin verilen gerçek-veri suite sonucu raporlandı.
+- Sentetik fixture'lı üç eski test bu görevde çalıştırılmadı; tam suite yerine izin verilen gerçek-veri suite sonucu raporlandı (gerçek veri kesitleriyle yeniden yazılması ayrı iş olarak önerilir).
 
 ## 12. Yapılamayan testler
 
@@ -235,4 +239,4 @@ Ekran görüntüleri `docs/screenshots_final/` altındadır: `01-initial.png` ü
 
 ## Git geçmişi notu
 
-- `docs/qa_evidence/stock_link_removed_rows.csv`, `034e235` commit'inde ve `origin/fix/qa-final-fixes` dalında bulunuyor; `034e235` commit'inden sonra Git takibinden çıkarıldı. Dosyanın disk üzerindeki yerel kopyası korunmaktadır.
+- `docs/qa_evidence/stock_link_removed_rows.csv`, `034e235` commit'inde ve `origin/fix/qa-final-fixes` dalında bulunuyor; sonraki commit'ten itibaren Git takibinden çıkarıldı; geçmiş bilinçli olarak yeniden yazılmadı (düşük hassasiyetli, QA-002 ile elenen geçersiz kimlik satırları).
