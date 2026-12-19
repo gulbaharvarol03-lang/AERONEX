@@ -7,7 +7,7 @@
 **Önceki QA raporunun test commit'i:** `695618093e58905c4f3ad12bd008b6e14d9d7270`  
 **Python:** 3.11.9  
 **Venv:** repo içinde `.venv-qa`  
-**Push / PR / merge / deploy:** yapılmadı; yalnızca yerel çalışma ve yerel commit.
+Dal fix/qa-final-fixes origin'e normal push ile gönderildi (force push yok). PR, main'e merge ve deploy yapılmadı.
 
 ## 1. Özet
 
