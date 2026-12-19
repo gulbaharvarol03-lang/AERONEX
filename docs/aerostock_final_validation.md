@@ -89,3 +89,27 @@
 Çalıştırılan komut ve gerçek terminal çıktısı:
 ```powershell
 $env:PYTHONPATH="."; python -m pytest --ignore=tests/test_app.py -v
+---
+
+## 5. QA Entegrasyon Güncellemesi: Gerçek FAA Kayıtları ve Temizlenmiş Aday Havuzu Doğrulaması
+
+- **Entegrasyon Dalı:** `fix/qa-final-fixes` (Mevcut **PR #4**; `main` dalına merge/deploy yapılmamıştır).
+- **Sentetik Test Temizliği (`tests/test_aerostock.py`):**
+  - `main` dalından gelen `tests/test_aerostock.py` içindeki sentetik parça numaraları (`PN-100`, `CP-1`, `PN-1`) tamamen kaldırılmıştır.
+  - Yerine gerçek FAA SDR kayıtlarından oluşan `tests/fixtures/real_sdr_qa002.csv` (`11` gerçek `SDR-2023.full.csv` kaydı; `N1262075`, `DHE1141`, `5284`, `62679000`, `38007081`, `76217000` ve gerçek `UNKNOWN`, `UKNKNOWN`, `NOTREPORTED`, `UNKNOW`, `UNK`, `UKN` placeholder kayıtları) ile `57.426` satırlık gerçek `data/raw/SDR-2026.csv` testleri eklenmiştir.
+- **Temizlenmiş Parça Adayı Havuzu ve Envanter Eşleştirmesi:**
+  - `full_stock_candidates.csv` (`21.416` ham satır) içindeki placeholder/gürültü kayıtları ayıklanarak (`21.163`–`21.226` temizlenmiş parça adayı) ICCJET (`35.212` kayıt) üzerinde eşleştirme yeniden doğrulanmıştır:
+    - **Katalog Eşleşmesi (`catalog_matched`):** `384` satır (`70` benzersiz parça)
+    - **Operasyonel Stok Uygunluğu (`operational_stock_eligible`):** `256` uygun (`True`), `128` servis dışı/sertifikasız elenen (`False`)
+    - **Optimizasyon Hazırlığı (`optimization_ready`):** `False` (`0 / 384`)
+- **Tam Regresyon Test Çıktısı (`pytest`):**
+  - `tests/test_aeroslot.py::test_observed_bts_turnaround` — `PASSED`
+  - `tests/test_aerostock.py::test_analyze_parts_real_faa_fixture` — `PASSED`
+  - `tests/test_aerostock.py::test_analyze_parts_real_faa_placeholders_treated_as_missing` — `PASSED`
+  - `tests/test_aerostock.py::test_analyze_parts_real_sdr_2026_full` — `PASSED`
+  - `tests/test_aerostock.py::test_analyze_parts_missing_required_columns_raises` — `PASSED`
+  - `tests/test_aerostock_final_validation.py::test_real_sdr_2026_schema_and_counts` — `PASSED`
+  - `tests/test_aerostock_final_validation.py::test_real_iccjet_and_candidates_inventory_match` — `PASSED`
+  - `tests/test_aerostock_final_validation.py::test_real_logistics_transfer_dataset` — `SKIPPED` (gerçek operasyonel lojistik veri seti bulunmadığından sentetik veri üretilmedi)
+  - `tests/test_optimization_gate.py::test_no_verified_tasks` — `PASSED`
+  - **Özet:** **8 passed, 1 skipped** (ortamda `streamlit` ve `scikit-learn` kurulu olmadığından UI/TF-IDF modül testleri hariç tüm çekirdek ve gerçek veri testleri sıfır hatayla geçmiştir).
