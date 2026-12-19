@@ -7,8 +7,23 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 KEYS=['AircraftMake_normalized','AircraftSerialNumber_normalized','RegistryNNumber_normalized','JASCCode_normalized']
 COLS=KEYS+['OperatorControlNumber_normalized','Discrepancy','event_date','available_at_utc','recurrence_eligible']
 
+
+def _read_input(path):
+    """Read and validate a real processed SDR upload with user-facing errors."""
+    try:
+        d = pd.read_csv(path, dtype=str, low_memory=False)
+    except pd.errors.EmptyDataError as exc:
+        raise ValueError('AeroRepeat girdisi boş: CSV dosyasında başlık veya veri satırı bulunmuyor.') from exc
+    missing = [column for column in COLS if column not in d.columns]
+    if missing:
+        raise ValueError('AeroRepeat için gerekli kolonlar eksik: ' + ', '.join(missing) + '. Lütfen ön işlenmiş FAA SDR CSV dosyasını yükleyin.')
+    if d.empty:
+        raise ValueError('AeroRepeat girdisi yalnızca başlık içeriyor; analiz için en az bir veri satırı gerekli.')
+    return d.loc[:, COLS]
+
+
 def analyze(path, window_days=365):
-    d=pd.read_csv(path,usecols=COLS,dtype=str)
+    d=_read_input(path)
     d=d[d.recurrence_eligible.str.lower().eq('true')].dropna(subset=KEYS+['Discrepancy']).copy()
     d['available']=pd.to_datetime(d.available_at_utc,utc=True,format='mixed')
     d['event']=pd.to_datetime(d.event_date,utc=True)

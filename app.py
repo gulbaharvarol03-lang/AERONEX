@@ -5,6 +5,12 @@ from modules.aerorepeat import analyze
 from modules.aeroslot import load_flights, compute_turnarounds, summarize_turnarounds
 from modules.slot_optimizer import optimize
 
+
+def _csv_with_bom(frame: pd.DataFrame) -> bytes:
+    """Encode CSV as UTF-8 with BOM so Excel preserves Turkish characters."""
+    return frame.to_csv(index=False).encode("utf-8-sig")
+
+
 st.set_page_config(page_title="AERONEX", layout="wide")
 st.title("AERONEX")
 st.caption("Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.")
@@ -19,7 +25,7 @@ with repeat:
         for key in ("repeat_result","repeat_parts","inventory_result"):
             st.session_state.pop(key,None)
         st.session_state["repeat_digest"]=repeat_digest
-    if f and st.button("Benzerlik analizi"):
+    if f is not None and st.button("Benzerlik analizi"):
         for key in ("repeat_result","repeat_parts","inventory_result"):
             st.session_state.pop(key,None)
         try:
@@ -35,21 +41,43 @@ with repeat:
             st.error(str(e))
     if "repeat_result" in st.session_state:
         result=st.session_state["repeat_result"]
+        parts=st.session_state["repeat_parts"]
+        filtered_count=parts.attrs.get("filtered_placeholder_rows", 0)
+        st.info(f"QA-002: {filtered_count} aday satırı geçersiz placeholder parça kimliği nedeniyle filtrelendi.")
         st.dataframe(result.head(1000))
         st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
-        st.download_button("Geçmiş parça adayları CSV",st.session_state["repeat_parts"].to_csv(index=False),"stock_candidates.csv")
+        st.download_button("Geçmiş parça adayları CSV",parts.to_csv(index=False),"stock_candidates.csv")
 with stock:
     st.write("Parça bildirim sıklığı stok talebi değildir.")
     f=st.file_uploader("FAA SDR CSV",type="csv",key="stock")
-    if f and st.button("Parça analizi"):
+    import hashlib
+    stock_digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("stock_digest") != stock_digest:
+        st.session_state.pop("stock_result",None)
+        st.session_state["stock_digest"]=stock_digest
+    if f is not None and st.button("Parça analizi"):
+        st.session_state.pop("stock_result",None)
         try:
             from modules.aerostock import analyze_parts
+            f.seek(0)
             result=analyze_parts(pd.read_csv(f,dtype=str,low_memory=False))
-            st.json(result["summary"])
-            st.dataframe(result["by_model_jasc"])
-            st.dataframe(result["by_model_jasc_component"])
+            st.session_state["stock_result"]=result
         except Exception as e:
             st.error(str(e))
+    if "stock_result" in st.session_state:
+        result=st.session_state["stock_result"]
+        summary=result["summary"]
+        st.json(summary)
+        audit=result.get("filter_audit",{})
+        part_filtered=audit.get("part",{}).get("rows",0)
+        comp_filtered=audit.get("component",{}).get("rows",0)
+        st.info(f"QA-002: Filtrelenen placeholder satırları — parça: {part_filtered}, bileşen: {comp_filtered}.")
+        summary_frame=pd.DataFrame([{"metrik": key, "deger": value} for key, value in summary.items()])
+        st.download_button("Özet CSV",_csv_with_bom(summary_frame),"aerostock_summary.csv")
+        st.dataframe(result["by_model_jasc"])
+        st.download_button("Parça grupları CSV",_csv_with_bom(result["by_model_jasc"]),"aerostock_by_model_jasc.csv")
+        st.dataframe(result["by_model_jasc_component"])
+        st.download_button("Bileşen grupları CSV",_csv_with_bom(result["by_model_jasc_component"]),"aerostock_by_model_jasc_component.csv")
     st.subheader("Tedarikçi envanteri eşleştirme")
     st.caption("Yalnızca birebir parça numarası eşleşmesi; teknik uygunluk veya stok teyidi değildir.")
     candidates=st.file_uploader("AeroRepeat geçmiş parça adayları CSV",type="csv",key="inventory_candidates")

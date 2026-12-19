@@ -1,0 +1,206 @@
+{
+  "aeroslot": {
+    "raw_rows": 582304,
+    "completed_rows": 571924,
+    "identified_deduplicated_rows": 571924,
+    "invalid_time_rows": 2,
+    "eligible_rows": 571728,
+    "pair_count": 556335,
+    "unique_aircraft": 5680,
+    "mean_ground_min": 234.14,
+    "median_ground_min": 73.0,
+    "min_ground_min": 9.0,
+    "max_ground_min": 42798.0,
+    "byte_identical": true,
+    "sha256": "f84357d8401a5e65a71413a51d013f87c9c9b43220dbcd376512b60ccc15403e"
+  },
+  "aerorepeat": {
+    "before_rows": 68972,
+    "after_rows": 68972,
+    "byte_identical": true,
+    "sha256": "fe29144fb6411b7ce075e0fd73547e261cdfebf82a6384ad5877ac60f00d44c5"
+  },
+  "stock_link": {
+    "before_rows": 21479,
+    "after_rows": 21226,
+    "removed_rows": 253,
+    "added_rows": 0,
+    "removed_by_value": {
+      "KUNKNOWN": 2,
+      "NOTAVAILABLE": 8,
+      "NOTENTERED": 5,
+      "NOTREPORTE": 2,
+      "NOTREPORTED": 210,
+      "UKNKNOWN": 5,
+      "UKNOWN": 2,
+      "UNK": 3,
+      "UNKNKOWN": 1,
+      "UNKNOW": 7,
+      "UNKNOWNUNKNOWN": 1,
+      "UNKOWN": 7
+    }
+  },
+  "aerostock_2023": {
+    "before": {
+      "total_rows": 62691,
+      "part_col": "PartNumber",
+      "comp_col": "ComponentPartNumber",
+      "model_col": "AircraftModel",
+      "jasc_col": "JASCCode",
+      "part_present": 21885,
+      "part_missing": 40806,
+      "part_pct": 34.91,
+      "comp_present": 739,
+      "comp_missing": 61952,
+      "comp_pct": 1.18,
+      "either_present": 22105,
+      "both_present": 519,
+      "unique_parts": 9396,
+      "unique_components": 425
+    },
+    "after": {
+      "total_rows": 62691,
+      "part_col": "PartNumber",
+      "comp_col": "ComponentPartNumber",
+      "model_col": "AircraftModel",
+      "jasc_col": "JASCCode",
+      "part_present": 20871,
+      "part_missing": 41820,
+      "part_pct": 33.29,
+      "comp_present": 735,
+      "comp_missing": 61956,
+      "comp_pct": 1.17,
+      "either_present": 21093,
+      "both_present": 513,
+      "unique_parts": 9386,
+      "unique_components": 423
+    },
+    "filter_audit": {
+      "part": {
+        "rows": 26461,
+        "values": {
+          "NONE": 44,
+          "NOTENTERED": 248,
+          "NOTREPORTED": 593,
+          "UKNKNOWN": 1,
+          "UKNNOWN": 1,
+          "UNK": 109,
+          "UNKNKOWN": 1,
+          "UNKNOW": 13,
+          "UNKNOWN": 25447,
+          "UNKNOWNUNKNOWN": 3,
+          "UNKOWN": 1
+        }
+      },
+      "component": {
+        "rows": 11,
+        "values": {
+          "UKN": 2,
+          "UNK": 2,
+          "UNKNOWN": 7
+        }
+      }
+    },
+    "part_groups": {
+      "before": 13634,
+      "after": 13153,
+      "removed": 481,
+      "added": 0
+    },
+    "component_groups": {
+      "before": 515,
+      "after": 511,
+      "removed": 4,
+      "added": 0
+    }
+  },
+  "aerostock_all_years": {
+    "before": {
+      "total_rows": 253854,
+      "part_col": "PartNumber",
+      "comp_col": "ComponentPartNumber",
+      "model_col": "AircraftModel",
+      "jasc_col": "JASCCode",
+      "part_present": 91465,
+      "part_missing": 162389,
+      "part_pct": 36.03,
+      "comp_present": 2850,
+      "comp_missing": 251004,
+      "comp_pct": 1.12,
+      "either_present": 92949,
+      "both_present": 1366,
+      "unique_parts": 29924,
+      "unique_components": 1392
+    },
+    "after": {
+      "total_rows": 253854,
+      "part_col": "PartNumber",
+      "comp_col": "ComponentPartNumber",
+      "model_col": "AircraftModel",
+      "jasc_col": "JASCCode",
+      "part_present": 89845,
+      "part_missing": 164009,
+      "part_pct": 35.39,
+      "comp_present": 2845,
+      "comp_missing": 251009,
+      "comp_pct": 1.12,
+      "either_present": 91334,
+      "both_present": 1356,
+      "unique_parts": 29899,
+      "unique_components": 1390
+    },
+    "filter_audit": {
+      "part": {
+        "rows": 45673,
+        "values": {
+          "KUNKNOWN": 1,
+          "NONE": 117,
+          "NOTAVAILABLE": 6,
+          "NOTENTERED": 248,
+          "NOTLISTED": 1,
+          "NOTREPORTE": 1,
+          "NOTREPORTED": 1035,
+          "UKNKNOWN": 20,
+          "UKNKOWN": 1,
+          "UKNNOWN": 1,
+          "UKNOWN": 9,
+          "UNK": 130,
+          "UNKJNOWN": 1,
+          "UNKNKOWN": 3,
+          "UNKNNOWN": 1,
+          "UNKNO": 1,
+          "UNKNONWN": 1,
+          "UNKNOW": 19,
+          "UNKNOWM": 1,
+          "UNKNOWN": 44053,
+          "UNKNOWNUNKNOWN": 3,
+          "UNKNWON": 3,
+          "UNKONWN": 1,
+          "UNKOWN": 14,
+          "UNNKNOWN": 1,
+          "UUNKNOWN": 1
+        }
+      },
+      "component": {
+        "rows": 14,
+        "values": {
+          "UKN": 2,
+          "UNK": 3,
+          "UNKNOWN": 9
+        }
+      }
+    },
+    "part_groups": {
+      "before": 47761,
+      "after": 47049,
+      "removed": 712,
+      "added": 0
+    },
+    "component_groups": {
+      "before": 1776,
+      "after": 1771,
+      "removed": 5,
+      "added": 0
+    }
+  }
+}

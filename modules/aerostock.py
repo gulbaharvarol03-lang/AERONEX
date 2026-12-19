@@ -1,6 +1,8 @@
 from pathlib import Path
 import pandas as pd
 
+from modules.part_identifiers import clean_part_identifier, placeholder_mask
+
 
 def load_sdr_data(csv_path: str | Path) -> pd.DataFrame:
     """Load FAA SDR CSV data and normalize column names."""
@@ -44,16 +46,13 @@ def analyze_parts(df: pd.DataFrame) -> dict:
         raise ValueError("PartNumber veya ComponentPartNumber sütunu bulunamadı.")
 
     total_rows = len(df)
-    part_s = (
-        _clean_series(df[part_col])
-        if part_col
-        else pd.Series([pd.NA] * total_rows, index=df.index, dtype="string")
-    )
-    comp_s = (
-        _clean_series(df[comp_col])
-        if comp_col
-        else pd.Series([pd.NA] * total_rows, index=df.index, dtype="string")
-    )
+    empty_identifiers = pd.Series([pd.NA] * total_rows, index=df.index, dtype="string")
+    raw_part_s = df[part_col].astype("string").str.strip() if part_col else empty_identifiers
+    raw_comp_s = df[comp_col].astype("string").str.strip() if comp_col else empty_identifiers
+    part_s = clean_part_identifier(raw_part_s)
+    comp_s = clean_part_identifier(raw_comp_s)
+    part_placeholder_mask = placeholder_mask(raw_part_s)
+    comp_placeholder_mask = placeholder_mask(raw_comp_s)
 
     part_present = part_s.notna()
     comp_present = comp_s.notna()
@@ -108,10 +107,21 @@ def analyze_parts(df: pd.DataFrame) -> dict:
         )
     )
 
+    def placeholder_audit(raw: pd.Series, mask: pd.Series) -> dict:
+        counts = raw[mask].str.upper().value_counts()
+        return {
+            "rows": int(mask.sum()),
+            "values": {str(k): int(v) for k, v in sorted(counts.items())},
+        }
+
     return {
         "summary": summary,
         "by_model_jasc": grouped_part,
         "by_model_jasc_component": grouped_comp,
+        "filter_audit": {
+            "part": placeholder_audit(raw_part_s, part_placeholder_mask),
+            "component": placeholder_audit(raw_comp_s, comp_placeholder_mask),
+        },
     }
 
 

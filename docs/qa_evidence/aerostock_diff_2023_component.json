@@ -1,0 +1,39 @@
+{
+  "label": "2023",
+  "kind": "component",
+  "old_groups": 515,
+  "new_groups": 511,
+  "removed_groups": 4,
+  "removed_source_rows": 4,
+  "added_groups": 0,
+  "removed": [
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5410",
+      "component_part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB120ER",
+      "jasc_code": "3234",
+      "component_part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "GIV",
+      "jasc_code": "2400",
+      "component_part_number": "UKN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "GVSPG550",
+      "jasc_code": "2910",
+      "component_part_number": "UKN",
+      "sdr_record_count": "1"
+    }
+  ]
+}

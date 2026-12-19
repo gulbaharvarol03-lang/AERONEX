@@ -1,0 +1,41 @@
+{
+  "PartNumber": {
+    "": 117728,
+    "KUNKNOWN": 1,
+    "NA": 608,
+    "NONE": 117,
+    "NOTAVAILABLE": 6,
+    "NOTENTERED": 248,
+    "NOTLISTED": 1,
+    "NOTREPORTE": 1,
+    "NOTREPORTED": 1035,
+    "UKNKNOWN": 20,
+    "UKNKOWN": 1,
+    "UKNNOWN": 1,
+    "UKNOWN": 9,
+    "UNK": 130,
+    "UNKJNOWN": 1,
+    "UNKNKOWN": 3,
+    "UNKNNOWN": 1,
+    "UNKNO": 1,
+    "UNKNONWN": 1,
+    "UNKNOW": 19,
+    "UNKNOWM": 1,
+    "UNKNOWN": 44053,
+    "UNKNOWNUNKNOWN": 3,
+    "UNKNWON": 3,
+    "UNKONWN": 1,
+    "UNKOWN": 14,
+    "UNNKNOWN": 1,
+    "UUNKNOWN": 1,
+    "(boş)": 117728
+  },
+  "ComponentPartNumber": {
+    "": 250993,
+    "NA": 2,
+    "UKN": 2,
+    "UNK": 3,
+    "UNKNOWN": 9,
+    "(boş)": 250993
+  }
+}
