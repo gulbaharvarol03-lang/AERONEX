@@ -1,0 +1,58 @@
+name: MiniLM real FAA pilot
+on:
+  push:
+    branches: [research/minilm-real-pilot]
+    paths: ['.github/workflows/minilm-real-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install 'sentence-transformers>=3,<6' 'pandas==2.3.3' 'scikit-learn>=1.5,<2'
+      - name: Download public FAA records
+        run: |
+          mkdir -p /tmp/sdr
+          for year in 2023 2024 2025 2026; do
+            curl --fail --location --retry 3 "https://external.apic4e.faa.gov/sdrs/retrieve/SDR-$year.csv" -o "/tmp/sdr/SDR-$year.csv"
+          done
+          sha256sum /tmp/sdr/*.csv
+      - name: Compare on real historical pairs
+        env:
+          OMP_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          import numpy as np
+          import json
+          from pathlib import Path
+          from core.preprocess import prepare
+          from modules.aerorepeat import analyze
+          from modules.semantic_compare import compare
+          from sentence_transformers import SentenceTransformer
+          d,audit=prepare(sorted(Path('/tmp/sdr').glob('*.csv')))
+          keys=['AircraftMake_normalized','AircraftSerialNumber_normalized','RegistryNNumber_normalized']
+          ids=d[keys].fillna('').drop_duplicates().sample(n=80,random_state=42)
+          pilot=d.merge(ids,on=keys,how='inner')
+          pilot.to_csv('/tmp/pilot.csv',index=False)
+          pairs=analyze('/tmp/pilot.csv')
+          assert len(pairs)>0
+          model=SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2',device='cpu',trust_remote_code=False)
+          out=compare(pilot,pairs,model)
+          cols=['similarity','semantic_similarity','hybrid_similarity']
+          assert np.isfinite(out[cols].to_numpy()).all()
+          stats={'sources':audit['sources'],'pilot_rows':len(pilot),'pairs':len(out),'model':model[0].auto_model.config._name_or_path,'model_revision':getattr(model[0].auto_model.config,'_commit_hash',None),'by_year':out.groupby('submission_year')[cols].agg(['count','mean','median']).to_json(),'correlation':out[cols].corr().to_dict(),'threshold_counts':out[cols].ge(.7).sum().to_dict()}
+          Path('semantic_summary.json').write_text(json.dumps(stats,indent=2))
+          print(json.dumps(stats,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-summary
+          path: semantic_summary.json
