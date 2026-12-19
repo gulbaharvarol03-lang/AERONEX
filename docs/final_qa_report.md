@@ -237,6 +237,22 @@ Ekran görüntüleri `docs/screenshots_final/` altındadır: `01-initial.png` ü
 - Tedarikçi envanteri ve operasyonel optimizer için doğrulanmış gerçek veri bulunmadığından bu testler yapılmadı; native OR-Tools smoke testi yapıldı.
 - Tam 253.854 satırlık processed korpusun tarayıcıya yeniden yüklenmesi bu final geçişte yapılmadı; tam korpus modül regresyonu ve gerçek kesitli tarayıcı akışları yapıldı.
 
+## 13. Main ile birleştirme (PR #4 çatışması)
+
+**Çatışan dosya:** `modules/aerostock.py` (yalnızca bu dosyada content conflict). Main'in diğer değişiklikleri yeni dosya olarak eklendi: `docs/aerostock_data.md`, `tests/test_aerostock.py`.
+
+**Çözüm kararı:** Conflict bizim versiyonumuzla (HEAD) çözüldü. `git diff origin/main fix` gösterdi ki main'de olup bizde olmayan bir özellik yok; bizim versiyonumuz main'in implementasyonunu (ComponentPartNumber gruplaması dahil) zaten içeriyor ve üzerine QA-002 filtresi (`clean_part_identifier`) + `filter_audit` ekliyor. Main'in ComponentPartNumber gruplaması korunuyor; QA-001 (`app.py` session_state) ve QA-002 (placeholder filtresi + filtre audit'i) düzeltmeleri korunuyor.
+
+**Filtre sırası:** Placeholder filtresi (`clean_part_identifier`, satır 52-53) ComponentPartNumber/part gruplamasından (satır 88, 97) ÖNCE uygulanıyor — geçersiz kimlikler gruba girmiyor.
+
+**Regresyon sonuçları (gerçek veri, SHA-256 hash'leri rapordakiyle eşleşiyor):** Tüm sayılar önceki QA sonuçlarıyla birebir aynı (regresyon yok):
+- AeroStock SDR-2023 (`SDR-2023.full.csv`): rows 62.691, parça grupları 13.153, bileşen grupları 511, unique_parts 9.386, unique_components 423, filter_audit parça 26.461 / bileşen 11.
+- AeroRepeat (`processed_sdr.csv`): 68.972 sonuç.
+- AeroSlot (BTS Aralık 2025 `2025_12.csv`): 556.335 pairs (raw_rows 582.304).
+- stock_link: 21.226 aday (reports 253.854 satır, pairs 68.972 satır).
+
+**Test suite:** `13 passed, 1 skipped, 0 failed`. Test sayısı değişimi: **10 → 14** (merge main'in `tests/test_aerostock.py`'sini — 4 yeni test — ekledi). Önceki «7 passed, 3 deselected» belirli bir alt kümeydi; tam suite 14 test topluyor.
+
 ## Git geçmişi notu
 
 - `docs/qa_evidence/stock_link_removed_rows.csv`, `034e235` commit'inde ve `origin/fix/qa-final-fixes` dalında bulunuyor; sonraki commit'ten itibaren Git takibinden çıkarıldı; geçmiş bilinçli olarak yeniden yazılmadı (düşük hassasiyetli, QA-002 ile elenen geçersiz kimlik satırları).
