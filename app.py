@@ -124,3 +124,27 @@ with overview:
         value=st.session_state.get(key)
         st.metric(label, len(value) if value is not None else "Henüz analiz yok")
     st.warning("Bakım ve lojistik ataması kapalı: doğrulanmış görev, teknik uygunluk, stok, teslimat ve kaynak kapasitesi gereklidir.")
+    st.subheader("Ortak araştırma taraması — dışarıda hesaplanan sonuçlar")
+    st.caption("Bu bölüm yüklenen tarama çıktısını gösterir; kaynak doğrulaması veya yeniden hesaplama yapmaz.")
+    joint=st.file_uploader("Ortak tarama CSV",type="csv",key="joint_screen")
+    if joint is not None:
+        try:
+            joint.seek(0)
+            j=pd.read_csv(joint,dtype=str,keep_default_na=False)
+            required={"report_id","part_identifier","identity_screen","later_intervals","optimization_ready"}
+            if not required.issubset(j.columns):
+                raise ValueError("Ortak tarama sütunları eksik.")
+            identity=j.identity_screen.str.strip().str.lower()
+            ready=j.optimization_ready.str.strip().str.lower()
+            counts=pd.to_numeric(j.later_intervals,errors="raise")
+            if not identity.isin(["true","false"]).all() or not ready.eq("false").all() or not counts.between(0,10**9).all() or not counts.mod(1).eq(0).all():
+                raise ValueError("Geçersiz veya operasyonel olarak işaretlenmiş tarama çıktısı.")
+            selected=j[identity.eq("true") & counts.gt(0)].copy()
+            st.metric("Yüklenen taramadaki ortak aday satırları",len(selected))
+            st.metric("Aday–aralık ilişkileri (benzersiz aralık değil)",int(counts.loc[selected.index].sum()))
+            selected["optimization_ready"]=False
+            st.dataframe(selected.head(1000))
+            st.download_button("Ortak araştırma adayları CSV",selected.to_csv(index=False),"joint_candidates.csv")
+            st.warning("Yüklenen iddialar bağımsız doğrulanmamıştır. Operasyonel atama kapalıdır.")
+        except Exception as e:
+            st.error(str(e))
