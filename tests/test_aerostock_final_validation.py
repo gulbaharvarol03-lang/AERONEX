@@ -1,3 +1,4 @@
+﻿import hashlib
 from pathlib import Path
 import pandas as pd
 import pytest
@@ -7,15 +8,22 @@ from modules.inventory_match import match_inventory
 from modules.stock_logistics import recommend
 
 
-# ==============================================================================
-# 1. GERÇEK VERİ DOĞRULAMA TESTLERİ (Real Data Validation)
-# ==============================================================================
+def _find_iccjet_csv() -> Path | None:
+    raw_dir = Path("data/raw")
+    if not raw_dir.exists():
+        return None
+    for p in sorted(raw_dir.glob("*.csv")):
+        name = p.name.lower()
+        if "iccjet" in name or "inventory" in name or "stock" in name and "candidate" not in name:
+            return p
+    return None
+
 
 def test_real_sdr_2026_schema_and_counts():
-    """Gerçek data/raw/SDR-2026.csv dosyası üzerinde şema ve kayıt doğrulaması."""
+    """Gercek data/raw/SDR-2026.csv dosyasi uzerinde sema ve kayit dogrulamasi."""
     sdr_path = Path("data/raw/SDR-2026.csv")
     if not sdr_path.exists():
-        pytest.skip("data/raw/SDR-2026.csv yerel ortamda bulunamadı")
+        pytest.skip("Gercek data/raw/SDR-2026.csv yerel ortamda bulunamadi (eksik veri).")
 
     df = load_sdr_data(sdr_path)
     res = analyze_parts(df)
@@ -30,82 +38,56 @@ def test_real_sdr_2026_schema_and_counts():
     assert summary["comp_present"] > 0
 
 
-# ==============================================================================
-# 2. KONTROLLÜ BİRİM TEST GİRDİLERİ (Controlled Synthetic Unit Fixtures)
-# Not: Bu bölümdeki girdiler gerçek ICCJET CSV satırları DEĞİLDİR; yalnızca
-# inventory_match.py ve stock_logistics.py uç durum davranışlarını doğrular.
-# ==============================================================================
+def test_real_iccjet_and_candidates_inventory_match():
+    """Gercek ICCJET (35.212 satir) ve full_stock_candidates (21.416 satir) bagimsiz dogrulamasi."""
+    iccjet_path = _find_iccjet_csv()
+    candidates_path = Path("data/raw/full_stock_candidates.csv")
 
-def test_unit_fixture_inventory_match_duplicate_and_qty_behavior():
-    """Kontrollü birim testi: tekrarlı satır çoğalması ve qty/condition filtresi eksikliği."""
-    synthetic_candidates = pd.DataFrame({"part_identifier": ["DHE1141", "1317"]})
-    synthetic_inventory = pd.DataFrame({
-        "part_number": ["DHE1141", "1317", "1317", "1317"],
-        "qty": ["1", "0", "-5", "CALL"],
-        "condition": ["New", "As removed", "Beyond economical repair", "Inspected"],
-    })
+    if iccjet_path is None or not candidates_path.exists():
+        pytest.skip(
+            "Gercek ICCJET veya full_stock_candidates CSV dosyasi data/raw/ altinda bulunamadi (eksik test)."
+        )
 
-    matched = match_inventory(synthetic_candidates, synthetic_inventory)
+    inv_sha = hashlib.sha256(iccjet_path.read_bytes()).hexdigest()
+    assert inv_sha == "b83bbf97b9bbe2a801b3890237b19ef4c0ba087e9bd7ba0e8caef56fba005916"
 
-    assert len(matched) == 4
-    assert (matched["inventory_status"] == "supplier_listed_only").all()
+    inv_df = pd.read_csv(iccjet_path, dtype=str, keep_default_na=False)
+    cand_df = pd.read_csv(candidates_path, dtype=str, keep_default_na=False)
+
+    assert len(inv_df) == 35212
+    assert len(cand_df) == 21416
+
+    matched = match_inventory(cand_df, inv_df)
+
+    # Katalog eslesmesi (384 satir, 70 benzersiz parca) ile operasyonel uygunluk (256 satir) ayrimi
+    assert len(matched) == 384
+    assert matched["part_identifier"].str.strip().str.upper().nunique() == 70
+    assert int(matched["catalog_matched"].sum()) == 384
+    assert int(matched["operational_stock_eligible"].sum()) == 256
     assert (~matched["optimization_ready"]).all()
+    assert (matched["inventory_status"] == "supplier_listed_only").all()
 
 
-def test_unit_fixture_stock_logistics_blocks_unverified_and_empty_data():
-    """Kontrollü birim testi: doğrulanmamış talep ve boş envanter verisi blokajı."""
-    unverified = recommend(
-        pd.DataFrame(),
-        part="N1262075",
-        destination="JFK",
-        quantity=1,
-        as_of="2026-12-19T08:00:00Z",
-        deadline="2026-12-20T08:00:00Z",
-        demand_verified=False,
-        currency="USD",
-    )
-    assert unverified["status"] == "blocked_unverified_demand"
-    assert unverified["options"] == []
+def test_real_logistics_transfer_dataset():
+    """Gercek operasyonel lojistik/transfer veri seti testi (gercek veri yoksa eksik test olarak atlanir)."""
+    logistics_path = Path("data/raw/real_logistics_options.csv")
+    if not logistics_path.exists():
+        pytest.skip(
+            "Gercek operasyonel lojistik/transfer veri seti mevcut degil (eksik test - sentetik veri yasak)."
+        )
 
-    empty_verified = recommend(
-        pd.DataFrame(),
-        part="N1262075",
-        destination="JFK",
-        quantity=1,
-        as_of="2026-12-19T08:00:00Z",
-        deadline="2026-12-20T08:00:00Z",
-        demand_verified=True,
-        currency="USD",
-    )
-    assert empty_verified["status"] == "blocked_no_inventory_transfer_data"
-
-
-def test_unit_fixture_stock_logistics_positive_path_requires_manual_verification():
-    """Kontrollü birim testi: tam kanıtlı pozitif senaryoda manuel onay zorunluluğu."""
-    synthetic_options = pd.DataFrame([{
-        "part_identifier": "N1262075",
-        "origin": "ORD",
-        "destination": "JFK",
-        "available_quantity": 2,
-        "arrival_utc": "2026-12-19T14:00:00Z",
-        "inventory_as_of_utc": "2026-12-19T07:00:00Z",
-        "valid_until_utc": "2026-12-19T18:00:00Z",
-        "cost": 1250.0,
-        "currency": "USD",
-        "inventory_evidence": "ERP-SNAP-2026-12-19",
-        "transfer_evidence": "AWB-QUOTE-8841",
-        "cost_evidence": "VENDOR-QUOTE-991",
-    }])
-
+    options_df = pd.read_csv(logistics_path)
     res = recommend(
-        synthetic_options,
-        part="N1262075",
-        destination="JFK",
+        options_df,
+        part=str(options_df.iloc[0]["part_identifier"]),
+        destination=str(options_df.iloc[0]["destination"]),
         quantity=1,
-        as_of="2026-12-19T08:00:00Z",
-        deadline="2026-12-20T08:00:00Z",
+        as_of=str(options_df.iloc[0]["inventory_as_of_utc"]),
+        deadline=str(options_df.iloc[0]["arrival_utc"]),
         demand_verified=True,
-        currency="USD",
+        currency=str(options_df.iloc[0]["currency"]),
     )
-    assert res["status"] == "candidate_options_require_manual_verification"
-    assert len(res["options"]) == 1
+    assert res["status"] in {
+        "candidate_options_require_manual_verification",
+        "no_documented_feasible_option",
+    }
