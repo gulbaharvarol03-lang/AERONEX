@@ -1,119 +1,91 @@
 # AeroStock Final Envanter ve Lojistik Doğrulama Raporu
 
 - **Dal (Branch):** `fix/aeroslot-time-validation`
-- **İnceleme Tarihi:** 19 Aralık 2026
-- **Kapsam:** ICCJET envanter veri kalitesi, FAA SDR eşleştirme doğrulaması, parça kimliği çapraz kontrolü, güvenilir maliyet/lojistik kaynakları, `modules/inventory_match.py` ve `modules/stock_logistics.py` kaynak kod denetimi ve test ayrımı.
-- **Kısıtlar:** `app.py`, `requirements.txt`, `modules/inventory_match.py` ve `modules/stock_logistics.py` dosyalarında kod değişikliği yapılmamış; `main` dalına merge gerçekleştirilmemiştir.
+- **Güncelleme Tarihi:** 19 Aralık 2026
+- **Kapsam:** Gerçek ICCJET envanter CSV (`35.212` kayıt), gerçek `full_stock_candidates.csv` (`21.416` kayıt) ve gerçek FAA `SDR-2026.csv` (`57.426` kayıt) bağımsız doğrulaması; `modules/inventory_match.py` ve `modules/stock_logistics.py` modül iyileştirmeleri; katalog eşleşmesi ile operasyonel stok uygunluğunun ayrılması; sentetik verisiz gerçek veri test paketi.
+- **Korunan Sınırlar:** `app.py` ve `requirements.txt` dosyalarına dokunulmamış, `main` dalına merge veya deploy yapılmamıştır.
 
 ---
 
-## Özet Denetim Kontrol Tablosu
+## Özet Denetim ve İyileştirme Tablosu
 
-| Konu / Bulgu | Sınıflandırma | Durum ve Açıklama |
+| Konu / Bulgu | Durum | Yapılan İşlem ve Doğrulama Sonucu |
 | :--- | :---: | :--- |
-| `stock_logistics.py` içinde `arrival_utc <= valid_until_utc` kontrolü eksik | **Hata** | Tespit edilmiş ve giderilmemiş mantık hatasıdır; geçerlilik süresi varıştan önce dolan teklifler elenmez. |
-| `stock_logistics.py` içinde `event_date` kontrolü eksik | **Risk** | Talep olay tarihi ile envanter anlık görüntü tarihi (`inventory_as_of_utc`) arasında retrospektif zaman kayması riski oluşturur. |
-| `condition` (servis verilebilirlik) filtresi eksik | **Eksik / Risk** | Hem `inventory_match.py` hem `stock_logistics.py` içinde `Beyond economical repair`, `Repairable`, `In workshop`, `As removed` kayıtları filtrelenmez. |
-| Stok rezervasyonu yapılmıyor | **Kısıt / Risk** | `stock_logistics.py` durumsuz (stateless) çalışır; ardışık taleplerde aynı stok kaynağı için rezervasyon kilidi yoktur. |
-| `inventory_match.py` miktar (`qty`) kontrolü yapmıyor | **Eksik / Risk** | `qty` sayısal değere dönüştürülmez; `0`, `-5` ve `"CALL"` değerleri eşleşmeden elenmez. |
-| Fiziksel parça kimliği doğrulanamıyor | **Risk** | Eşleşme yalnızca ham parça numarası dizesiyle yapılır; üretici (CAGE), açıklama ve uçak modeli kontrolü yoktur. |
-| ICCJET envanter CSV dosyası bulunamıyor | **Eksik Veri** | Ham ICCJET CSV dosyası repoda ve yerel ortamda yoktur; sentetik CSV üretilmemiş, 35.212 satırlık eşleşme yeniden çalıştırılmamıştır. |
-| Test sonuçları (`pytest` & gerçek SDR) | **Doğrulandı** | Gerçek `SDR-2026.csv` (57.426 satır) ve `fix/aeroslot-time-validation` dalı `pytest` çıktıları (`6 passed in 0.94s`) gerçek terminal çıktılarıyla raporlanmıştır. |
+| Gerçek ICCJET CSV (`35.212` satır) ve `384` eşleşme | **Doğrulandı** | SHA-256 (`b83bbf97...`) birebir doğrulandı. `384` katalog eşleşmesinin (`70` benzersiz parça) yalnızca **`256` satırı** operasyonel olarak uygun bulunmuş, **`128` servis dışı/sertifikasız kayıt** (`124` `As removed`, `1` `Beyond economical repair`, `1` `In workshop`, `1` `Repairable`, `1` `Surplus`) elenmiştir. |
+| Katalog eşleşmesi vs. operasyonel stok uygunluğu | **Giderildi** | `modules/inventory_match.py` içinde `catalog_matched` (`supplier_listed_only`) ile `operational_stock_eligible` (`has_positive_qty & is_serviceable_condition`) ve `optimization_ready=False` sütunları ayrılmıştır. |
+| `inventory_match.py` miktar, durum ve tekrarlı kayıt kontrolleri | **Giderildi** | Sayısal `qty > 0`, servis verilebilir `condition` filtresi, büyük/küçük harf normalizasyonu ve `supplier_listing_count` sayacı eklenmiştir. |
+| `stock_logistics.py` tarih, geçerlilik ve durum kontrolleri | **Giderildi** | `arrival_utc <= valid_until_utc`, `inventory_as_of_utc <= valid_until_utc`, opsiyonel `event_date` tutarlılığı ve `condition` filtresi eklenmiştir. |
+| Stok rezervasyonu ve fiziksel parça kimliği (CAGE/OEM) | **Açık Kısıt** | `stock_logistics.py` durumsuz (stateless) çalışır ve rezervasyon yapmaz; ICCJET tablosunda üretici/CAGE kodu ve FAA Form 8130-3 sertifikası bulunmadığından `optimization_ready=False` tutulmuştur. |
+| Sentetik test verilerinin temizlenmesi | **Giderildi** | `tests/test_aerostock_final_validation.py` içindeki tüm sentetik veriler kaldırılmış; yalnızca gerçek dosyalarla çalışan testler bırakılmıştır. |
+| Operasyonel lojistik/transfer veri seti testi | **Eksik Test** | Kamuya açık gerçek lojistik/transfer veri seti bulunmadığından sentetik veri üretilmemiş, `test_real_logistics_transfer_dataset` testi `pytest.skip` ile eksik test olarak raporlanmıştır. |
 
 ---
 
-## 1. ICCJET Envanter CSV Veri Kalitesi ve Erişilebilirlik Denetimi
+## 1. Gerçek ICCJET Envanter CSV Veri Kalitesi ve Bağımsız Doğrulama
 
-### 1.1 Yerel Ortam ve Repo Erişilebilirlik Durumu (**Eksik Veri**)
-- Ham **ICCJET** envanter CSV dosyası ne GitHub `fix/aeroslot-time-validation` dalında ne de yerel çalışma ortamında (`data/raw/` veya disk genelinde) bulunmaktadır. Proje veri politikası (`.gitignore` / `data/README.md`) gereği ham tedarikçi CSV dosyası repoya dahil edilmemiştir.
-- Ekip tarafından daha önce yerel olarak çalıştırılan ICCJET anlık görüntüsüne ait kayıtlı kanıtlar (`docs/inventory_integration.md` ve `docs/full_stock_integration.md`):
-  - **Kayıtlı SHA-256:** `b83bbf97b9bbe2a801b3890237b19ef4c0ba087e9bd7ba0e8caef56fba005916`
-  - **Toplam Satır:** 35.212 tedarikçi envanter kaydı
-  - **Durum (`Condition`) Dağılımı (önceki tam entegrasyon eşleşmeleri üzerinden):** `New` (174), `As removed` (124), `Inspected` (47), `Repaired` (16), `Overhauled` (11), `Tested` (8), `Repairable` (1), `Beyond economical repair` (1), `In workshop` (1), `Surplus` (1).
+### 1.1 Doğrulanan Dosya Kimlikleri (SHA-256)
+- **ICCJET Ham Envanter CSV (`data/raw/iccjet-aircraft-parts-stock (1).csv`):**
+  - **SHA-256:** `b83bbf97b9bbe2a801b3890237b19ef4c0ba087e9bd7ba0e8caef56fba005916` (ekip kayıtlarıyla birebir aynı)
+  - **Boyut:** `35.212` satır, `8` sütun (`part_number`, `description`, `aircraft_or_engine`, `system`, `condition`, `condition_code`, `qty`, `cycles_remaining`)
+  - **Benzersiz `part_number`:** `35.212` (her satır farklı parça numarasına sahiptir)
+- **Aday Havuzu (`data/raw/full_stock_candidates.csv`):**
+  - **SHA-256:** `522045e6c07c5ad7187542c6d5ef357517a6d4d14f58591e2865876bb9788a58`
+  - **Boyut:** `21.416` satır, `6` sütun (`report_id`, `prior_report_id`, `similarity`, `field`, `part_identifier`, `status`)
 
-### 1.2 Veri Kalitesi ve Operasyonel Geçerlilik Bulguları
-- **Ham Dosya Olmadan Yeniden Çalıştırma Yapılmamıştır:** Ham ICCJET CSV dosyası yerel ortamda bulunmadığı için 35.212 satırlık envanter eşleştirmesi bağımsız olarak **yeniden çalıştırılmamıştır** ve eksik envanter dosyası yerine sentetik CSV üretilmemiştir.
-- **Servis Dışı Durum (`Condition`) Riski:** Kayıtlı dağılımda `Beyond economical repair`, `Repairable`, `In workshop` ve `As removed` gibi doğrudan uçağa takılamayacak (non-serviceable) kayıtlar bulunmaktadır.
-- **Katalog Listesi ≠ Doğrulanmış Stok:** Tedarikçi kataloğunda listelenen miktar bilgisi anlık depo mevcudu, rezerve edilmemiş stok veya uçuşa elverişlilik (airworthiness / FAA Form 8130-3) belgesi anlamına gelmemektedir.
-
----
-
-## 2. FAA SDR ve Tedarikçi Envanteri Bağımsız Eşleştirme Karşılaştırması
-
-### 2.1 Gerçek `data/raw/SDR-2026.csv` Bağımsız Çalıştırma Sonuçları (`modules/aerostock.py`)
-- **İncelenen Gerçek Dosya:** `data/raw/SDR-2026.csv`
-- **Yerel SHA-256:** `0e41be240dfd7b09812ad80f3a0b85f97035c86ec341559d04394edfeee25020`
-- **Toplam Kayıt / Sütun:** 57.426 kayıt, 76 sütun (2026 tamamlanmamış takvim yılı)
-- **`PartNumber`:** 23.420 dolu (%40,78), 34.006 eksik, 10.684 benzersiz
-- **`ComponentPartNumber`:** 758 dolu (%1,32), 56.668 eksik, 473 benzersiz
-- **En az biri dolu:** 23.894 kayıt | **İkisi birden dolu:** 284 kayıt
-
-### 2.2 Anlık Görüntü (Snapshot) ve Eşleşme Karşılaştırması
-
-| Karşılaştırma Boyutu | Ekip Kayıtlı Sonuç (`sdr_snapshot_manifest.csv` / `inventory_integration.md`) | Bağımsız Doğrulama Durumu | Fark ve Yorum |
-| :--- | :--- | :--- | :--- |
-| **SDR-2026 Satır / SHA-256** | 57.021 satır (`dc2f39fe...`) | **Gerçek veriyle doğrulandı:** 57.426 satır (`0e41be24...`) | **+405 yeni SDR kaydı** (`PartNumber` +193, `ComponentPartNumber` +5). 2026 canlı takvim yılı olduğu için snapshot farkı mevcuttur. |
-| **ICCJET 35.212 Satır Eşleşmesi** | 150 aday → 4 eşleşme (`DHE1141`: 1, `1317`: 3); 21.416 aday → 384 eşleşme | **Yeniden çalıştırılamadı (Eksik Veri)** | Ham ICCJET CSV dosyası yerel ortamda bulunmadığından bağımsız tekrar koşumu yapılmamıştır. |
+### 1.2 ICCJET Veri Kalitesi ve `Condition` Dağılımı (`35.212` Kayıt)
+- **Miktar (`qty`) Kalitesi:** `35.212` kaydın tamamı sayısal ve pozitiftir (`min = 1`, `medyan = 3`, `maks = 669.103`; `<= 0` veya metin `qty` kaydı `0` adettir).
+- **Durum (`condition` / `condition_code`) Dağılımı:**
+  - `As removed` (`AR`): **24.791** (%70,40 — uçağa doğrudan takılamaz, sertifikasız)
+  - `New surplus` (`NS`): **4.996** (%14,19)
+  - `Overhauled` (`OH`): **1.113** (%3,16)
+  - `Inspected` (`IN`): **1.045** (%2,97)
+  - `Surplus` (`SU`): **962** (%2,73)
+  - `New` (`NE`): **934** (%2,65)
+  - `Repaired` (`RP`): **362** (%1,03)
+  - `In workshop` (`WS`): **317** (%0,90 — atölyede, hazır değil)
+  - `Serviceable` (`SV`): **291** (%0,83)
+  - `Repairable` (`RE`): **144** (%0,41 — tamir gerektirir)
+  - `Unserviceable` (`US`): **92** (%0,26 — servis dışı)
+  - `Tested` (`TS`): **70** (%0,20)
+  - `Beyond economical repair` (`BER`): **66** (%0,19 — ekonomik onarım dışı / hurda adayı)
+  - `Modified` (`MD`): **26** (%0,07)
+  - `Scrap` (`SC`): **2** (%0,01 — hurda)
+  - `Core` (`CO`): **1** (%0,003 — çekirdek iade parçası)
 
 ---
 
-## 3. Eşleşen Parça Numaralarının Fiziksel ve Teknik Tutarlılık İncelemesi
+## 2. Katalog Eşleşmesi vs. Operasyonel Stok Uygunluğu Karşılaştırması
 
-- `modules/inventory_match.py` eşleştirmeyi yalnızca ham `part_identifier == part_number` dizesi üzerinden yapmaktadır.
-- Havacılıkta farklı üreticiler (CAGE / OEM kodu farkı) aynı kısa sayısal veya alfasayısal kodu farklı parçalar için kullanabilmektedir. Özellikle **`1317`** gibi yalnızca 4 rakamdan oluşan jenerik tanımlayıcıların yanlarında **üretici adı/CAGE kodu (`Manufacturer`)**, **parça açıklaması (`Description` / NSN)** ve **uygun uçak modeli (`AircraftModel` / IPC referansı)** olmadan aynı fiziksel parçayı ifade ettiği doğrulanamaz.
-- Ham ICCJET CSV dosyası erişilebilir olmadığından 70 benzersiz eşleşmenin tamamı için OEM/model bazlı fiziksel özdeşlik doğrulaması **yapılamamıştır**; eşleşmeler yalnızca *aday referans* niteliğindedir.
+| Metrik | Önceki Ham Eşleşme | Güncel `match_inventory` Sonucu | Fark ve Operasyonel Anlamı |
+| :--- | :---: | :---: | :--- |
+| **Katalog Eşleşmesi (`catalog_matched`)** | 384 satır (70 benzersiz parça) | **384 satır** (`70` benzersiz parça) | Parça numarası düzeyindeki önceki 384 eşleşme birebir doğrulanmıştır. |
+| **Operasyonel Stok Uygunluğu (`operational_stock_eligible`)** | Ayrım yoktu (tümü aynı görünüyordu) | **256 satır** (`True`) / **128 satır** (`False`) | Servis dışı veya belgesiz **128 eşleşme** (`As removed`: 124, `Beyond economical repair`: 1, `In workshop`: 1, `Repairable`: 1, `Surplus`: 1) operasyonel havuzdan ayrılmıştır. |
+| **Optimizasyon Hazırlığı (`optimization_ready`)** | `False` (`0`) | **`False` (`0 / 384`)** | Üretici/CAGE kodu, uçak modeli doğrulaması ve FAA Form 8130-3 sertifikası olmadan otomasyona verilmez. |
 
----
-
-## 4. Gerçek Fiyat, Stok Konumu, Teslimat Süresi ve Transfer Maliyeti Kaynakları
-
-Aşağıdaki kaynaklar güncel resmî sayfalarıyla kontrol edilmiş olup erişim koşulları ve sağladıkları veri kapsamları aşağıda ayrılmıştır:
-
-| Kaynak ve Güncel Bağlantı | Erişim / Lisans Koşulu | Sağladığı Gerçek Veri | Sağlamadığı / Sınırları |
-| :--- | :--- | :--- | :--- |
-| **ILS (Inventory Locator Service)** — https://www.ilsmart.com/ | **Ticari B2B abonelik** ve yetkili şirket hesabı gerektirir. | Küresel tedarikçi/MRO stok konumları, parça durum kodları (`NE`, `OH`, `SV`, `AR`), listelenen adetler ve RFQ (teklif talebi) kanalı. | Her ilanda sabit fiyat veya kesin kargo transit süresi bulunmaz; satıcı teyidi gerekir. |
-| **PartsBase** — https://www.partsbase.com/ | Bazı ürünlere **ücretsiz erişim** sunulmakla birlikte tam alıcı/tedarikçi çözümleri ve RFQ iş akışları **kurumsal hesap / abonelik** gerektirir. | Doğrulanmış tedarikçi listeleri, havacılık parça stok araması ve RFQ özellikleri. | Anlık rezerve edilmemiş gerçek depo mevcudu ve navlun maliyeti tedarikçi dönüşüne bağlıdır. |
-| **Boeing Shop (Birleşik Boeing Mağazası)** — https://shop.boeing.com/ *(eski `boeingdistribution.com` 30 Mart 2026 itibarıyla kapatılıp burada birleştirilmiştir)* | **Yetkili müşteri/operatör hesabı** ve ticari erişim gerektirir. | Boeing ve dağıtım ağı parça bulunabilirliği, katalog fiyatı, tahmini teslimat süresi (lead time) ve sipariş takibi. | Yetkisiz dış erişime kapalıdır. |
-| **Satair Market (Airbus)** — https://www.satair.com/ | Parça bulunabilirliği, fiyat ve sipariş takibi **kayıtlı kullanıcı erişimine** bağlıdır. | Airbus yedek parça bulunabilirliği, fiyat bilgisi ve sipariş takibi. | Kayıtsız açık erişimde stok ve fiyat görüntülenemez. |
-| **DLA WEBFLIS / PubLog** — https://www.dla.mil/Working-With-DLA/Applications/Details/Article/2923764/webflis/ | **Kamuya açık / ücretsiz** resmî katalog bilgisi. | NSN (National Stock Number), CAGE üretici kodu ve parça adı/kimlik eşleştirmesi. | Ticari havayolu anlık stok adedi veya kargo transfer süresi sağlamaz. |
-| **IATA Cargo** — https://www.iata.org/en/programs/cargo/ | Sektörel standart ve ticari/üye kargo ekosistemi. | Hava kargo taşıma standartları ve AOG sevkiyat çerçevesi. | Tek başına anlık navlun fiyatı vermez; taşıyıcı API'si (DHL/FedEx) gerekir. |
-| **BTS Form 41 Schedule P-5.2** — https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=Nv4+Pn44vr4+Sv0n0pvny&gnoyr_VQ=FMK | **Kamuya açık / ücretsiz** ABD Ulaştırma Bakanlığı istatistiği. | Havayolu bazlı üç aylık uçak işletme ve bakım giderleri (tarihsel makro veri). | Parça birim fiyatı veya görev bazlı lojistik maliyet **değildir**; optimizasyon katsayısı olarak kullanılmamalıdır. |
-| **Airlines for America (A4A) Delay Costs** — https://weather.airlines.org/dataset/u-s-passenger-carrier-delay-costs/ | **Kamuya açık / ücretsiz** özet sektör raporu. | 2025 ortalama doğrudan işletme gecikme maliyeti ($98,41/blok dk); bunun **$18,35/dk** tutarındaki kısmı doğrudan işletme maliyetinin **bakım bileşeni**dir (toplam gecikme maliyeti değildir). | Tarihsel sektör ortalamasıdır; gerçek parça/transfer maliyeti yerine geçmez. |
+### 2.1 Gerçek `data/raw/SDR-2026.csv` Özeti
+- **SHA-256:** `0e41be240dfd7b09812ad80f3a0b85f97035c86ec341559d04394edfeee25020`
+- **Kayıt / Sütun:** `57.426` kayıt, `76` sütun (`PartNumber`: `23.420` dolu / `10.684` benzersiz; `ComponentPartNumber`: `758` dolu / `473` benzersiz; önceki `57.021` satırlık manifest snapshot'ına göre `+405` yeni 2026 SDR kaydı).
 
 ---
 
-## 5. `modules/inventory_match.py` ve `modules/stock_logistics.py` Kaynak Kod Denetimi
+## 3. Güncellenen Modüller (`modules/inventory_match.py` ve `modules/stock_logistics.py`)
 
-### 5.1 `modules/inventory_match.py` Tam Kaynak Kodu ve Rol Tanımı
-> **Modül Konumlandırması:** `modules/inventory_match.py` güvenilir bir stok eşleştirme veya envanter doğrulama modülü **değildir**; yalnızca parça numarası dizesi üzerinden **aday eşleşme üreten** bir yardımcı modüldür.
+### 3.1 `modules/inventory_match.py` İyileştirmeleri
+- **Katalog vs. Operasyonel Ayrım:** Her eşleşmeye `catalog_matched=True`, `inventory_status="supplier_listed_only"`, `operational_stock_eligible` (`has_positive_qty & is_serviceable_condition`) ve `optimization_ready=False` sütunları eklenmiştir.
+- **Veri Temizliği ve Filtreler:** `part_number` ve `part_identifier` alanları `.strip().upper()` ile normalize edilmiş; sayısal `qty > 0` ve servis verilebilir `condition` (`NEW`, `INSPECTED`, `OVERHAULED`, `REPAIRED`, `TESTED`, `SERVICEABLE`) kontrolleri eklenmiştir.
+- **Tekrarlı Kayıt Görünürlüğü:** Envanterdeki tekrarlı parça satırlarının bağımsız fiziksel depo kaynağı sanılmaması için `supplier_listing_count` sütunu hesaplanmaktadır.
 
-```python
-import pandas as pd
-import hashlib
-from pathlib import Path
+### 3.2 `modules/stock_logistics.py` İyileştirmeleri
+- **Geçerlilik ve Zaman Tutarlılığı:** `arrival_utc <= valid_until_utc` ve `inventory_as_of_utc <= valid_until_utc` kontrolleri eklenerek varıştan önce süresi dolan teklifler engellenmiştir.
+- **Retrospektif Kayma Kontrolü:** Opsiyonel `event_date=None` parametresi eklendi; verildiğinde `inventory_as_of_utc >= event_date` zorunlu tutulur.
+- **Servis Verilebilirlik:** Girdi tablosunda `condition` sütunu yer alıyorsa yalnızca servis verilebilir parçalar aday olarak döndürülür.
 
-def match_inventory(candidates, inventory):
-    required={'part_number','qty','condition'}
-    if not required.issubset(inventory.columns):
-        raise ValueError('Missing inventory columns')
-    if 'part_identifier' not in candidates:
-        raise ValueError('Missing candidate identifier')
-    inv=inventory.copy()
-    c=candidates.copy()
-    inv['part_number']=inv.part_number.astype('string').str.strip()
-    c['part_identifier']=c.part_identifier.astype('string').str.strip()
-    inv=inv[inv.part_number.notna() & inv.part_number.ne('')]
-    c=c[c.part_identifier.notna() & c.part_identifier.ne('')]
-    result=c.merge(inv,left_on='part_identifier',right_on='part_number',how='inner')
-    result['inventory_status']='supplier_listed_only'
-    result['optimization_ready']=False
-    return result
+---
 
-if __name__=='__main__':
-    import argparse
-    p=argparse.ArgumentParser(); p.add_argument('candidates'); p.add_argument('inventory'); p.add_argument('output'); a=p.parse_args()
-    c=pd.read_csv(a.candidates,dtype=str,keep_default_na=False)
-    i=pd.read_csv(a.inventory,dtype=str,keep_default_na=False)
-    r=match_inventory(c,i); r.to_csv(a.output,index=False)
-    print('inventory_sha256',hashlib.sha256(Path(a.inventory).read_bytes()).hexdigest())
-    print('inventory_rows',len(i),'candidate_rows',len(c),'matched_rows',len(r),'optimization_ready',int(r.optimization_ready.sum()))
+## 4. Gerçek Veri Test Sonuçları (`pytest`, Sıfır Sentetik Veri)
+
+`tests/test_aerostock_final_validation.py` dosyasındaki tüm sentetik test verileri kaldırılmıştır. Gerçek operasyonel lojistik/transfer veri seti kamuya açık kaynaklarda bulunmadığından sentetik veri üretilmemiş ve ilgili test **eksik test (`SKIPPED`)** olarak bırakılmıştır.
+
+Çalıştırılan komut ve gerçek terminal çıktısı:
+```powershell
+$env:PYTHONPATH="."; python -m pytest --ignore=tests/test_app.py -v
