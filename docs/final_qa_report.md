@@ -200,7 +200,7 @@ Kalıcı depolama veya `beforeunload` kodu uygulanmadı.
 
 AeroStock SDR-2023 özetinin diğer değişen alanları: `part_missing` 40.806 → 41.820, `part_pct` 34.91 → 33.29, `comp_missing` 61.952 → 61.956, `comp_pct` 1.18 → 1.17, `either_present` 22.105 → 21.093, `both_present` 519 → 513. Dört yıl özetinde `part_missing` 162.389 → 164.009, `part_pct` 36.03 → 35.39, `either_present` 92.949 → 91.334, `both_present` 1.366 → 1.356 idi.
 
-Bağımsız pandas doğrulaması SDR-2023 ve dört yıl için özet ile her iki grup CSV'sini geçti. Kaldırılan grupların tam listesi `docs/qa_evidence/aerostock_diff_*.json` dosyalarında; 253 `stock_link` satırının tam listesi `docs/qa_evidence/stock_link_removed_rows.csv` dosyasındadır. Eklenen grup/satır yok.
+Bağımsız pandas doğrulaması SDR-2023 ve dört yıl için özet ile her iki grup CSV'sini geçti. Kaldırılan grupların tam listesi `docs/qa_evidence/aerostock_diff_*.json` dosyalarında; 253 `stock_link` satırının tam listesi repoda tutulmuyor; yerelde `C:\Users\iremd\AERONEX_QA_Raporu\final\` altında `stock_link_removed_rows.csv` dosyasındadır. Eklenen grup/satır yok.
 
 ### 9.2 Test suite
 
