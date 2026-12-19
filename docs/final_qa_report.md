@@ -222,11 +222,17 @@ Gerçek Chromium `160.0.8195.19` ile şu akışlar geçti:
 
 Ekran görüntüleri `docs/screenshots_final/` altındadır: `01-initial.png` üzerinden `09-aerorepeat-missing-columns.png`.
 
-## 11. Açık riskler ve yapılamayan testler
+## 11. Açık riskler
 
 - Sayfa yenileme kalıcılığı uygulanmadı; bölüm 8'deki öneri bekliyor.
-- Sentetik fixture'lı üç eski test bu görevde çalıştırılmadı; tam suite yerine izin verilen gerçek-veri suite sonucu raporlandı.
-- Tedarikçi envanteri ve operasyonel optimizer için doğrulanmış gerçek veri bulunmadığından bu testler yapılmadı; native OR-Tools smoke testi yapıldı.
 - Placeholder listesi gözlemlenen gerçek SDR değerlerine dayanır; yeni bilinmeyen varyantlar için veri kalitesi izlemi gerekebilir.
+- Sentetik fixture'lı üç eski test bu görevde çalıştırılmadı; tam suite yerine izin verilen gerçek-veri suite sonucu raporlandı.
+
+## 12. Yapılamayan testler
+
+- Tedarikçi envanteri ve operasyonel optimizer için doğrulanmış gerçek veri bulunmadığından bu testler yapılmadı; native OR-Tools smoke testi yapıldı.
 - Tam 253.854 satırlık processed korpusun tarayıcıya yeniden yüklenmesi bu final geçişte yapılmadı; tam korpus modül regresyonu ve gerçek kesitli tarayıcı akışları yapıldı.
-- Push, PR, main'e merge ve deploy yapılmadı.
+
+## Git geçmişi notu
+
+- `docs/qa_evidence/stock_link_removed_rows.csv`, `034e235` commit'inde ve `origin/fix/qa-final-fixes` dalında bulunuyor; `034e235` commit'inden sonra Git takibinden çıkarıldı. Dosyanın disk üzerindeki yerel kopyası korunmaktadır.
