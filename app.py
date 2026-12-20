@@ -81,13 +81,19 @@ with repeat:
             result=analyze(f,progress=report_progress)
             detail.write("Parça adayları çıkarılıyor; grup taraması tamamlandı.")
             f.seek(0)
-            reports=pd.read_csv(f,dtype=str,low_memory=False)
-            parts=link(reports,result)
+            reports=pd.read_csv(f,dtype=str,low_memory=False,usecols=["OperatorControlNumber_normalized","available_at_utc","event_date","AircraftMake_normalized","AircraftSerialNumber_normalized","RegistryNNumber_normalized","JASCCode_normalized","PartNumber","ComponentPartNumber"])
+            def link_progress(done,total):
+                detail.write(f"Parça adayları çıkarılıyor · {time.perf_counter()-started:.1f} sn")
+                if total:
+                    bar.progress(done/total,text=f"Parça bağlantısı: {done:,}/{total:,} (%{100*done/total:.1f})")
+            parts=link(reports,result,progress=link_progress)
             st.session_state["repeat_elapsed"]=time.perf_counter()-started
             status.update(label="Analiz tamamlandı",state="complete",expanded=False)
             st.session_state["repeat_result"]=result
             st.session_state["repeat_parts"]=parts
         except Exception as e:
+            if "status" in locals():
+                status.update(label="Analiz tamamlanamadı",state="error")
             st.error(str(e))
     if "repeat_result" in st.session_state:
         st.success(f"Bu oturumda hesaplanan sonuç yeniden kullanılıyor. İlk analiz: {st.session_state.get('repeat_elapsed',0):.1f} sn.")
