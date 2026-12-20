@@ -3,3 +3,14 @@ __pycache__/
 .pytest_cache/
 .env
 .streamlit/secrets.toml
+
+# Local data and credentials — never commit
+/data/raw/
+/data/processed/
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+.streamlit/secrets.toml
