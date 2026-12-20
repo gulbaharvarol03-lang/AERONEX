@@ -11,10 +11,30 @@ def _csv_with_bom(frame: pd.DataFrame) -> bytes:
     return frame.to_csv(index=False).encode("utf-8-sig")
 
 
-st.set_page_config(page_title="AERONEX", layout="wide")
-st.title("AERONEX")
-st.caption("Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.")
-st.info("Araştırma prototipi. Yalnızca gerçek kaynak verisi yükleyin. Operasyonel bakım kararı vermez.")
+st.set_page_config(page_title="AERONEX | Research Dashboard", page_icon="✈️", layout="wide")
+st.markdown("""<style>
+.stApp {background: #0B1423; color: #E8F0FA;}
+[data-testid="stHeader"] {background: #0B1423;}
+[data-testid="stMetric"] {background: #142439; border: 1px solid #263B52; border-radius: 12px; padding: 16px;}
+[data-testid="stMetricValue"] {color: #55CBEA;}
+.stTabs [data-baseweb="tab-list"] {gap: 20px;}
+.stTabs [data-baseweb="tab"] {padding: 12px 4px;}
+.aero-hero {padding: 24px; border: 1px solid #263B52; border-radius: 16px; background: linear-gradient(120deg,#142439,#0B1423); margin-bottom: 18px;}
+.aero-hero h1 {color:#E8F0FA; letter-spacing: 5px; margin:0;}
+.aero-hero p {color:#8DBBD0; margin:6px 0;}
+</style>
+<div class="aero-hero"><p>AVIATION RESEARCH / DECISION SUPPORT</p><h1>✈ AERONEX</h1><p>Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.</p></div>""", unsafe_allow_html=True)
+st.info("Araştırma prototipi • Operasyonel bakım kararı vermez.")
+with st.expander("Jüri demosu | Önceden doğrulanmış araştırma sonuçları", expanded=True):
+    st.caption("Arşivlenmiş araştırma özeti — canlı hesaplama değildir. FAA 2023–2026 ve BTS Aralık 2025 farklı kaynak dönemleridir.")
+    for col, label, value in zip(st.columns(4), ["FAA bildirimi","Benzer rapor çifti","Katalog eşleşmesi","Yerde kalış aralığı"], ["253.854","68.972","386","556.335"]):
+        col.metric(label,value)
+    st.bar_chart(pd.DataFrame({"Rapor çifti":[23390,24211,21371]},index=["2024","2025","2026"]))
+    st.caption("2026 kısmi veri anlık görüntüsüdür; yıllık trend çıkarımı yapılmamalıdır.")
+    st.warning("Operasyonel optimizasyona hazır kayıt: 0. Uzman doğrulaması ve gerçek görev/lojistik kanıtları eksik.")
+    st.markdown("[FAA SDR](https://external.apic4e.faa.gov/sdrs/retrieve/SDR-2026.csv) · [BTS uçuş verisi](https://transtats.bts.gov/) · [Yöntem ve kılavuz](https://github.com/gulbaharvarol03-lang/AERONEX/blob/main/README.md)")
+st.subheader("Canlı veri analizi")
+st.caption("Aşağıdaki sonuçlar yalnızca bu oturumda yüklediğiniz gerçek dosyalardan hesaplanır.")
 repeat, stock, slot, overview = st.tabs(["AeroRepeat","AeroStock","AeroSlot","Genel değerlendirme"])
 with repeat:
     st.write("Geçmiş rapor benzerliği; arıza teşhisi değildir.")
@@ -31,7 +51,8 @@ with repeat:
         try:
             from modules.stock_link import link
             f.seek(0)
-            result=analyze(f)
+            with st.spinner("Geçmiş raporlar karşılaştırılıyor..."):
+                result=analyze(f)
             f.seek(0)
             reports=pd.read_csv(f,dtype=str,low_memory=False)
             parts=link(reports,result)
@@ -44,7 +65,11 @@ with repeat:
         parts=st.session_state["repeat_parts"]
         filtered_count=parts.attrs.get("filtered_placeholder_rows", 0)
         st.info(f"QA-002: {filtered_count} aday satırı geçersiz placeholder parça kimliği nedeniyle filtrelendi.")
-        st.dataframe(result.head(1000))
+        threshold=st.slider("Görüntüleme için en düşük benzerlik",0.0,1.0,0.0,0.05)
+        visible=result[result.similarity.ge(threshold)]
+        st.metric("Filtrelenen görünümdeki çiftler",len(visible))
+        st.bar_chart(result.groupby("submission_year").size())
+        st.dataframe(visible.head(1000))
         st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
         st.download_button("Geçmiş parça adayları CSV",parts.to_csv(index=False),"stock_candidates.csv")
 with stock:
@@ -140,7 +165,8 @@ with slot:
     if "slot_pairs" in st.session_state:
         pairs=st.session_state["slot_pairs"]
         st.json({**st.session_state["slot_audit"],**summarize_turnarounds(pairs)})
-        st.dataframe(pairs.head(1000))
+        minimum=st.number_input("Görüntüleme için en az yerde kalış (dk)",min_value=0,value=0)
+        st.dataframe(pairs[pairs.ground_time_min.ge(minimum)].head(1000))
         st.download_button("Aralıklar CSV",pairs.to_csv(index=False),"intervals.csv")
     st.warning("Doğrulanmış görev ve kaynak verisi bulunmadığından bakım ataması kapalıdır.")
     st.json(optimize([],{}))
