@@ -61,22 +61,36 @@ with repeat:
         for key in ("repeat_result","repeat_parts","inventory_result"):
             st.session_state.pop(key,None)
         st.session_state["repeat_digest"]=repeat_digest
-    if f is not None and st.button("Benzerlik analizi"):
+    if f is not None and st.button("Benzerlik analizi",disabled="repeat_result" in st.session_state):
         for key in ("repeat_result","repeat_parts","inventory_result"):
             st.session_state.pop(key,None)
         try:
             from modules.stock_link import link
             f.seek(0)
-            with st.spinner("Geçmiş raporlar karşılaştırılıyor..."):
-                result=analyze(f)
+            import time
+            started=time.perf_counter()
+            status=st.status("AeroRepeat çalışıyor",expanded=True)
+            detail=status.empty()
+            bar=status.empty()
+            stages={"read":"CSV okunuyor","prepare":"Kayıtlar hazırlanıyor","fit":"TF-IDF modeli eğitiliyor","transform":"Metinler sayısallaştırılıyor","compare":"Geçmiş rapor grupları karşılaştırılıyor"}
+            def report_progress(stage,done,total):
+                elapsed=time.perf_counter()-started
+                detail.write(f"{stages[stage]} · {elapsed:.1f} sn")
+                if stage=="compare" and total:
+                    bar.progress(done/total,text=f"Grup taraması: {done:,}/{total:,} (%{100*done/total:.1f})")
+            result=analyze(f,progress=report_progress)
+            detail.write("Parça adayları çıkarılıyor; grup taraması tamamlandı.")
             f.seek(0)
             reports=pd.read_csv(f,dtype=str,low_memory=False)
             parts=link(reports,result)
+            st.session_state["repeat_elapsed"]=time.perf_counter()-started
+            status.update(label="Analiz tamamlandı",state="complete",expanded=False)
             st.session_state["repeat_result"]=result
             st.session_state["repeat_parts"]=parts
         except Exception as e:
             st.error(str(e))
     if "repeat_result" in st.session_state:
+        st.success(f"Bu oturumda hesaplanan sonuç yeniden kullanılıyor. İlk analiz: {st.session_state.get('repeat_elapsed',0):.1f} sn.")
         result=st.session_state["repeat_result"]
         parts=st.session_state["repeat_parts"]
         filtered_count=parts.attrs.get("filtered_placeholder_rows", 0)
