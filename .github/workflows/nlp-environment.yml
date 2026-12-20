@@ -1,0 +1,27 @@
+name: NLP environment check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nlp-environment.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/nlp-environment.yml'
+permissions:
+  contents: read
+jobs:
+  semantic-environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'sentence-transformers>=3,<6'
+      - run: python -m pip check
+      - name: Import and load pretrained model
+        run: |
+          python -c "from sentence_transformers import SentenceTransformer; m=SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2', device='cpu', trust_remote_code=False); print(m.get_sentence_embedding_dimension())"

@@ -1,0 +1,18 @@
+SCREENSHOT 01-initial.png
+SCREENSHOT 02-aerostock-results.png
+QA001_INITIAL_RESULT=PASS
+SCREENSHOT 03-aeroslot-other-analysis.png
+SCREENSHOT 04-aerostock-after-other-analysis.png
+QA001_AFTER_OTHER_ANALYSIS=PASS
+SCREENSHOT 05-aerostock-after-tab-switch.png
+QA001_AFTER_TAB_SWITCH=PASS
+SCREENSHOT 06-aerostock-new-input-clears.png
+QA001_NEW_INPUT_CLEARS=PASS
+SCREENSHOT 07-aerorepeat-empty.png
+QA005_CASE_PASS empty.csv boş
+SCREENSHOT 08-aerorepeat-header-only.png
+QA005_CASE_PASS header_only.csv yalnızca başlık
+SCREENSHOT 09-aerorepeat-missing-columns.png
+QA005_CASE_PASS missing_columns.csv kolonlar eksik
+PAGE_ERRORS []
+CONSOLE_ERRORS []

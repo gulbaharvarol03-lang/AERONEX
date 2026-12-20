@@ -1,0 +1,9 @@
+IMPORT_OK streamlit version=1.68.0
+IMPORT_OK pandas version=2.3.3
+IMPORT_OK plotly version=6.9.0
+IMPORT_OK pytest version=9.2.0
+IMPORT_OK scikit-learn version=1.9.1
+IMPORT_OK numpy version=2.4.6
+IMPORT_OK ortools version=9.15.6755
+IMPORT_OK tzdata version=2026.6
+ORTOOLS_NATIVE_SMOKE OPTIMAL

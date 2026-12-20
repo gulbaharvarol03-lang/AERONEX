@@ -1,3 +1,2 @@
 # Ekip çalışması
-
-Her özellik için ayrı branch açın. Pull request ile değişiklikleri inceleyin. Gerçek bakım verileri, kişisel bilgiler veya API anahtarları yüklemeyin. Sentetik verileri açıkça etiketleyin. Test edilmemiş sonuçları doğrulanmış performans olarak sunmayın.
+Her özellik için ayrı branch ve pull request kullanın. Ham bakım verilerini, kişisel bilgileri veya API anahtarlarını depoya yüklemeyin. Gerçek ve izlenebilir araştırma verileri kullanın. Sentetik araştırma verisi veya yeni yapay test kayıtları için önceden açık ekip onayı alın. Mevcut yapay birim testini araştırma verisinden ayrı tutun ve gerçek kayıtlarla değiştirilene kadar açıkça belgeleyin. Test edilmemiş sonuçları doğrulanmış performans olarak sunmayın.

@@ -1,0 +1,3 @@
+# Disk checkpoint pilot verification
+
+A local adaptation of the pilot checkpoint harness was executed against the existing real FAA pilot. SQLite file-backed database: 292 groups and 317 results committed, connection closed and reopened, then remaining groups processed. Final: 585 groups, 426 results, exact equality of non-score columns against existing pilot output, maximum absolute score difference 1.1102230246251565e-16. Repeating processing retained 426 results. No synthetic data. This tests the persistence pattern, not forced process termination or the exact repository CLI. Full corpus and semantic inference remain pending.

@@ -1,0 +1,3 @@
+# FAA SDR snapshot policy
+Source: https://www.faa.gov/av-info/download_SDR
+The four locally available files were read as strings and hashed on 2026-12-18. See data/reference/sdr_snapshot_manifest.csv. Original download date reported by project lead: December 15, not independently verified. Baseline: 253449 rows, 92752 with either part field populated under current placeholder policy. Kayra reports 57426 rows for a newer 2026 file; its bytes and hash are not available for comparison. Do not mix snapshots or assume all 405 additional rows are new. Preserve baseline results; adopt a new shared snapshot only after hashing, comparing report identifiers and changed records, and rerunning preprocessing and both AeroRepeat and AeroStock. No synthetic data.

@@ -1,10 +1,178 @@
 import streamlit as st
+import pandas as pd
+from pathlib import Path
+from modules.aerorepeat import analyze
+from modules.aeroslot import load_flights, compute_turnarounds, summarize_turnarounds
+from modules.slot_optimizer import optimize
 
-st.set_page_config(page_title='AERONEX', layout='wide')
-st.title('AERONEX')
-st.caption('Intelligent Maintenance & Logistics Orchestration')
-st.info('Geliştirme aşaması — sentetik veri ile karar destek prototipi.')
-for name, desc in [('AeroRepeat','Arıza kayıtları analizi'),('AeroStock','Parça lojistiği'),('AeroSlot','Bakım fırsatları')]:
-    st.subheader(name)
-    st.write(desc)
-    st.caption('Algoritma henüz entegre edilmedi.')
+
+def _csv_with_bom(frame: pd.DataFrame) -> bytes:
+    """Encode CSV as UTF-8 with BOM so Excel preserves Turkish characters."""
+    return frame.to_csv(index=False).encode("utf-8-sig")
+
+
+st.set_page_config(page_title="AERONEX", layout="wide")
+st.title("AERONEX")
+st.caption("Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.")
+st.info("Araştırma prototipi. Yalnızca gerçek kaynak verisi yükleyin. Operasyonel bakım kararı vermez.")
+repeat, stock, slot, overview = st.tabs(["AeroRepeat","AeroStock","AeroSlot","Genel değerlendirme"])
+with repeat:
+    st.write("Geçmiş rapor benzerliği; arıza teşhisi değildir.")
+    f=st.file_uploader("Ön işlenmiş FAA SDR CSV",type="csv",key="repeat")
+    import hashlib
+    repeat_digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("repeat_digest") != repeat_digest:
+        for key in ("repeat_result","repeat_parts","inventory_result"):
+            st.session_state.pop(key,None)
+        st.session_state["repeat_digest"]=repeat_digest
+    if f is not None and st.button("Benzerlik analizi"):
+        for key in ("repeat_result","repeat_parts","inventory_result"):
+            st.session_state.pop(key,None)
+        try:
+            from modules.stock_link import link
+            f.seek(0)
+            result=analyze(f)
+            f.seek(0)
+            reports=pd.read_csv(f,dtype=str,low_memory=False)
+            parts=link(reports,result)
+            st.session_state["repeat_result"]=result
+            st.session_state["repeat_parts"]=parts
+        except Exception as e:
+            st.error(str(e))
+    if "repeat_result" in st.session_state:
+        result=st.session_state["repeat_result"]
+        parts=st.session_state["repeat_parts"]
+        filtered_count=parts.attrs.get("filtered_placeholder_rows", 0)
+        st.info(f"QA-002: {filtered_count} aday satırı geçersiz placeholder parça kimliği nedeniyle filtrelendi.")
+        st.dataframe(result.head(1000))
+        st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
+        st.download_button("Geçmiş parça adayları CSV",parts.to_csv(index=False),"stock_candidates.csv")
+with stock:
+    st.write("Parça bildirim sıklığı stok talebi değildir.")
+    f=st.file_uploader("FAA SDR CSV",type="csv",key="stock")
+    import hashlib
+    stock_digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("stock_digest") != stock_digest:
+        st.session_state.pop("stock_result",None)
+        st.session_state["stock_digest"]=stock_digest
+    if f is not None and st.button("Parça analizi"):
+        st.session_state.pop("stock_result",None)
+        try:
+            from modules.aerostock import analyze_parts
+            f.seek(0)
+            result=analyze_parts(pd.read_csv(f,dtype=str,low_memory=False))
+            st.session_state["stock_result"]=result
+        except Exception as e:
+            st.error(str(e))
+    if "stock_result" in st.session_state:
+        result=st.session_state["stock_result"]
+        summary=result["summary"]
+        st.json(summary)
+        audit=result.get("filter_audit",{})
+        part_filtered=audit.get("part",{}).get("rows",0)
+        comp_filtered=audit.get("component",{}).get("rows",0)
+        st.info(f"QA-002: Filtrelenen placeholder satırları — parça: {part_filtered}, bileşen: {comp_filtered}.")
+        summary_frame=pd.DataFrame([{"metrik": key, "deger": value} for key, value in summary.items()])
+        st.download_button("Özet CSV",_csv_with_bom(summary_frame),"aerostock_summary.csv")
+        st.dataframe(result["by_model_jasc"])
+        st.download_button("Parça grupları CSV",_csv_with_bom(result["by_model_jasc"]),"aerostock_by_model_jasc.csv")
+        st.dataframe(result["by_model_jasc_component"])
+        st.download_button("Bileşen grupları CSV",_csv_with_bom(result["by_model_jasc_component"]),"aerostock_by_model_jasc_component.csv")
+    st.subheader("Tedarikçi envanteri eşleştirme")
+    st.caption("Yalnızca birebir parça numarası eşleşmesi; teknik uygunluk veya stok teyidi değildir.")
+    candidates=st.file_uploader("AeroRepeat geçmiş parça adayları CSV",type="csv",key="inventory_candidates")
+    inventory=st.file_uploader("Tedarikçi envanteri CSV (part_number, qty, condition)",type="csv",key="inventory_source")
+    import hashlib
+    auto_parts=st.session_state.get("repeat_parts") if candidates is None else None
+    inv_digest=tuple(hashlib.sha256(x.getbuffer()).hexdigest() if x is not None else None for x in (candidates,inventory))+(hashlib.sha256(auto_parts.to_csv(index=False).encode()).hexdigest() if auto_parts is not None else None,)
+    if st.session_state.get("inventory_digest") != inv_digest:
+        st.session_state.pop("inventory_result",None)
+        st.session_state["inventory_digest"]=inv_digest
+    if st.button("Envanteri eşleştir",disabled=(candidates is None and auto_parts is None) or inventory is None):
+        st.session_state.pop("inventory_result",None)
+        try:
+            from modules.inventory_match import match_inventory
+            inventory.seek(0)
+            if candidates is not None:
+                candidates.seek(0)
+                c=pd.read_csv(candidates,dtype=str,keep_default_na=False)
+            else:
+                c=auto_parts.copy()
+            i=pd.read_csv(inventory,dtype=str,keep_default_na=False)
+            st.session_state["inventory_result"]=match_inventory(c,i)
+        except Exception as e:
+            st.error(str(e))
+    if "inventory_result" in st.session_state:
+        matches=st.session_state["inventory_result"]
+        st.metric("Envanter eşleşme satırı",len(matches))
+        st.dataframe(matches.head(1000))
+        st.download_button("Envanter eşleşmeleri CSV",matches.to_csv(index=False),"inventory_matches.csv")
+        st.warning("Listelenen stoklar doğrulanmamıştır. Operasyonel transfer önerisi kapalıdır.")
+with slot:
+    import hashlib
+    st.write("Gözlenen yerde kalış aralıkları, onaylı bakım penceresi değildir.")
+    f=st.file_uploader("BTS uçuş CSV veya ZIP",type=["csv","zip"],key="slot")
+    digest=hashlib.sha256(f.getbuffer()).hexdigest() if f is not None else None
+    if st.session_state.get("slot_digest") != digest:
+        st.session_state.pop("slot_pairs",None)
+        st.session_state.pop("slot_audit",None)
+        st.session_state["slot_digest"]=digest
+    if f is not None and st.button("Yerde kalış analizi"):
+        st.session_state.pop("slot_pairs",None)
+        st.session_state.pop("slot_audit",None)
+        try:
+            f.seek(0)
+            zones=Path(__file__).resolve().parent / "data/reference/airport_timezones.csv"
+            if f.name.lower().endswith(".zip"):
+                import zipfile
+                with zipfile.ZipFile(f) as archive:
+                    members=[m for m in archive.infolist() if m.filename.lower().endswith(".csv") and not m.is_dir()]
+                    if len(members)!=1 or members[0].file_size>500_000_000:
+                        raise ValueError("ZIP tek CSV içermeli ve açılmış CSV 500 MB altında olmalı.")
+                    with archive.open(members[0]) as source:
+                        flights=load_flights(source,zones)
+            else:
+                flights=load_flights(f,zones)
+            st.session_state["slot_pairs"]=compute_turnarounds(flights)
+            st.session_state["slot_audit"]=flights.attrs["audit"]
+        except Exception as e:
+            st.error(str(e))
+    if "slot_pairs" in st.session_state:
+        pairs=st.session_state["slot_pairs"]
+        st.json({**st.session_state["slot_audit"],**summarize_turnarounds(pairs)})
+        st.dataframe(pairs.head(1000))
+        st.download_button("Aralıklar CSV",pairs.to_csv(index=False),"intervals.csv")
+    st.warning("Doğrulanmış görev ve kaynak verisi bulunmadığından bakım ataması kapalıdır.")
+    st.json(optimize([],{}))
+
+with overview:
+    st.header("Araştırma sonuçları")
+    st.caption("Oturumdaki bağımsız analizlerin özeti. Ortak uçak/parça/görev uygunluğu doğrulanmış değildir.")
+    for key,label in [("repeat_result","Benzer rapor çiftleri"),("repeat_parts","Geçmiş parça adayları"),("inventory_result","Tedarikçi eşleşme satırları"),("slot_pairs","Gözlenen yerde kalış aralıkları")]:
+        value=st.session_state.get(key)
+        st.metric(label, len(value) if value is not None else "Henüz analiz yok")
+    st.warning("Bakım ve lojistik ataması kapalı: doğrulanmış görev, teknik uygunluk, stok, teslimat ve kaynak kapasitesi gereklidir.")
+    st.subheader("Ortak araştırma taraması — dışarıda hesaplanan sonuçlar")
+    st.caption("Bu bölüm yüklenen tarama çıktısını gösterir; kaynak doğrulaması veya yeniden hesaplama yapmaz.")
+    joint=st.file_uploader("Ortak tarama CSV",type="csv",key="joint_screen")
+    if joint is not None:
+        try:
+            joint.seek(0)
+            j=pd.read_csv(joint,dtype=str,keep_default_na=False)
+            required={"report_id","part_identifier","identity_screen","later_intervals","optimization_ready"}
+            if not required.issubset(j.columns):
+                raise ValueError("Ortak tarama sütunları eksik.")
+            identity=j.identity_screen.str.strip().str.lower()
+            ready=j.optimization_ready.str.strip().str.lower()
+            counts=pd.to_numeric(j.later_intervals,errors="raise")
+            if not identity.isin(["true","false"]).all() or not ready.eq("false").all() or not counts.between(0,10**9).all() or not counts.mod(1).eq(0).all():
+                raise ValueError("Geçersiz veya operasyonel olarak işaretlenmiş tarama çıktısı.")
+            selected=j[identity.eq("true") & counts.gt(0)].copy()
+            st.metric("Yüklenen taramadaki ortak aday satırları",len(selected))
+            st.metric("Aday–aralık ilişkileri (benzersiz aralık değil)",int(counts.loc[selected.index].sum()))
+            selected["optimization_ready"]=False
+            st.dataframe(selected.head(1000))
+            st.download_button("Ortak araştırma adayları CSV",selected.to_csv(index=False),"joint_candidates.csv")
+            st.warning("Yüklenen iddialar bağımsız doğrulanmamıştır. Operasyonel atama kapalıdır.")
+        except Exception as e:
+            st.error(str(e))

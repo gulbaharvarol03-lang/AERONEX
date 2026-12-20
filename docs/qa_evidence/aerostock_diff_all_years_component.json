@@ -1,0 +1,46 @@
+{
+  "label": "all_years",
+  "kind": "component",
+  "old_groups": 1776,
+  "new_groups": 1771,
+  "removed_groups": 5,
+  "removed_source_rows": 5,
+  "added_groups": 0,
+  "removed": [
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5410",
+      "component_part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB120ER",
+      "jasc_code": "3234",
+      "component_part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5754",
+      "component_part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "GIV",
+      "jasc_code": "2400",
+      "component_part_number": "UKN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "GVSPG550",
+      "jasc_code": "2910",
+      "component_part_number": "UKN",
+      "sdr_record_count": "1"
+    }
+  ]
+}

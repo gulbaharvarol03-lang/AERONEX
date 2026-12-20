@@ -1,0 +1,3378 @@
+{
+  "label": "2023",
+  "kind": "part",
+  "old_groups": 13634,
+  "new_groups": 13153,
+  "removed_groups": 481,
+  "removed_source_rows": 481,
+  "added_groups": 0,
+  "removed": [
+    {
+      "count": 1,
+      "model": "152",
+      "jasc_code": "7261",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "340B",
+      "jasc_code": "7230",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "382G",
+      "jasc_code": "3240",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "45LEAR",
+      "jasc_code": "2900",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "560XL",
+      "jasc_code": "3230",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "650",
+      "jasc_code": "3260",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "680A",
+      "jasc_code": "3260",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "680A",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "680A",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "680A",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "700",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "2565",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "5311",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "717200",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737*",
+      "jasc_code": "5315",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737*",
+      "jasc_code": "5714",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737436",
+      "jasc_code": "5410",
+      "part_number": "UNKOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377*",
+      "jasc_code": "3234",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73773V",
+      "jasc_code": "2550",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73773V",
+      "jasc_code": "5510",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "73773V",
+      "jasc_code": "5514",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "737752",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737752",
+      "jasc_code": "5514",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737752",
+      "jasc_code": "5720",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "73776N",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73776N",
+      "jasc_code": "5320",
+      "part_number": "UNKNOWNUNKNOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73776Q",
+      "jasc_code": "3244",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73776Q",
+      "jasc_code": "5710",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73779P",
+      "jasc_code": "2500",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73779P",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73779P",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "3245",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377BD",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377CT",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377CT",
+      "jasc_code": "5350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2520",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "9"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2520",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2530",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2550",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "7"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2565",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "15"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "3320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "14"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "20"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "3397",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5240",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5241",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5246",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5280",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5310",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5310",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "15"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5311",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5311",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5312",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5314",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5315",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5315",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5320",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "27"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "48"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "20"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5322",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5330",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5340",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5340",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5510",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5510",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5511",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5512",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5514",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5710",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5714",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5720",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "6"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5720",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5730",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5750",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "6"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5753",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5753",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "5754",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "7200",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "7200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377H4",
+      "jasc_code": "7320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377Q8",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377Q8",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377Q8",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377Q8",
+      "jasc_code": "5340",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7377Q8",
+      "jasc_code": "5347",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "2560",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "13"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "2822",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5400",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5510",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378",
+      "jasc_code": "5700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "10"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "2611",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "5320",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "5320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "7"
+    },
+    {
+      "count": 1,
+      "model": "737823",
+      "jasc_code": "7711",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737824",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "2340",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "2520",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "2750",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "5330",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737832",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73783N",
+      "jasc_code": "2530",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "73783N",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "737852",
+      "jasc_code": "2700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737852",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "2150",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "2210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "2310",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "2430",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "2840",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "3040",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "3460",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737890",
+      "jasc_code": "3460",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2120",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2520",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2550",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2560",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2565",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "2780",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "3234",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "9"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5241",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5310",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5320",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "23"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5320",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "16"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5321",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "14"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5340",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5415",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5420",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5510",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5520",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5710",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5720",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5753",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378H4",
+      "jasc_code": "5754",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7378Q8",
+      "jasc_code": "3230",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7378Q8",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "2210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3010",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3040",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3460",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "3610",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "4990",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7379",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737900",
+      "jasc_code": "2700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737900",
+      "jasc_code": "3100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737900ER",
+      "jasc_code": "3800",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737900ER",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "2100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "2540",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "5311",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "5312",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "5313",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737932ER",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "737990ER",
+      "jasc_code": "2150",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737990ER",
+      "jasc_code": "2160",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737990ER",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "737990ER",
+      "jasc_code": "3460",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "737990ER",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "747428",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "747428F",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7474B5F",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7474B5F",
+      "jasc_code": "5310",
+      "part_number": "UNK",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7474HQF",
+      "jasc_code": "2500",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7474R7F",
+      "jasc_code": "5347",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7478",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757*",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757*",
+      "jasc_code": "5300",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "6"
+    },
+    {
+      "count": 1,
+      "model": "757200",
+      "jasc_code": "2751",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757200",
+      "jasc_code": "3350",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757200",
+      "jasc_code": "5210",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757223",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "6"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "4960",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5270",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5311",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5321",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5610",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "5753",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757232",
+      "jasc_code": "7900",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "75724APF",
+      "jasc_code": "2150",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "75724APF",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "757251",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "75726D",
+      "jasc_code": "5753",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "7572Q8",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7572Q8",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757351",
+      "jasc_code": "2121",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757351",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "757351",
+      "jasc_code": "5400",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767*",
+      "jasc_code": "2751",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767231",
+      "jasc_code": "3200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767231",
+      "jasc_code": "3250",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767281",
+      "jasc_code": "5230",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767300",
+      "jasc_code": "5340",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767322",
+      "jasc_code": "2300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767322",
+      "jasc_code": "3240",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767322",
+      "jasc_code": "7700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767323",
+      "jasc_code": "5320",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "2100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "2100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "2140",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5311",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5330",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5700",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767332",
+      "jasc_code": "5754",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76734AF",
+      "jasc_code": "2841",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76734AF",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76734AF",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "2500",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "3050",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "3510",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "4920",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "5100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "76738E",
+      "jasc_code": "5410",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7673P6",
+      "jasc_code": "2150",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767424ER",
+      "jasc_code": "7810",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767432ER",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767432ER",
+      "jasc_code": "5270",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767432ER",
+      "jasc_code": "5411",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "767432ER",
+      "jasc_code": "5700",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "767432ER",
+      "jasc_code": "5751",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777222",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777222",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777222",
+      "jasc_code": "7600",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777223",
+      "jasc_code": "5250",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777224",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "777F",
+      "jasc_code": "5310",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7878",
+      "jasc_code": "2700",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "7878",
+      "jasc_code": "5250",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "99",
+      "jasc_code": "3000",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "2312",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "2611",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "5250",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "5610",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "5610",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300*",
+      "jasc_code": "5700",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300F4622R",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A300F4622R",
+      "jasc_code": "7931",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "2500",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5300",
+      "part_number": "UNK",
+      "sdr_record_count": "6"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5310",
+      "part_number": "UNK",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5311",
+      "part_number": "UNK",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5311",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5330",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5341",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5341",
+      "part_number": "UNK",
+      "sdr_record_count": "7"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5400",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5500",
+      "part_number": "UNK",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5700",
+      "part_number": "UNK",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "A319111",
+      "jasc_code": "5754",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5300",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5310",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5311",
+      "part_number": "UNK",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5315",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5321",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319112",
+      "jasc_code": "5341",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319114",
+      "jasc_code": "2565",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319114",
+      "jasc_code": "4930",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319114",
+      "jasc_code": "5280",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319114",
+      "jasc_code": "7230",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A319114",
+      "jasc_code": "7900",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319115",
+      "jasc_code": "5310",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319131",
+      "jasc_code": "3246",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319132",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A319132",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A319132",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A319132",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A320211",
+      "jasc_code": "2100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320211",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320211",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320211",
+      "jasc_code": "5311",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320212",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320212",
+      "jasc_code": "5311",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320212",
+      "jasc_code": "5344",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "2550",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5300",
+      "part_number": "UNK",
+      "sdr_record_count": "11"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5310",
+      "part_number": "UNK",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5310",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5311",
+      "part_number": "UNK",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5313",
+      "part_number": "UNK",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5320",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5341",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5500",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5700",
+      "part_number": "UNK",
+      "sdr_record_count": "26"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5730",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320214",
+      "jasc_code": "5754",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "3200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "7"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5220",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5250",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5280",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "5310",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "7320",
+      "part_number": "UKNKNOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320232",
+      "jasc_code": "7930",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320251N",
+      "jasc_code": "2560",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320271N",
+      "jasc_code": "2100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320271N",
+      "jasc_code": "2121",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320271N",
+      "jasc_code": "5100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A320271N",
+      "jasc_code": "5100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A321211",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A321213",
+      "jasc_code": "5270",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321231",
+      "jasc_code": "2121",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321231",
+      "jasc_code": "5100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321231",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321231",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321231",
+      "jasc_code": "5310",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321253N",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321253NX",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321271N",
+      "jasc_code": "2100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321271N",
+      "jasc_code": "2600",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A321271N",
+      "jasc_code": "2612",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330223",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330223",
+      "jasc_code": "5100",
+      "part_number": "UNKNKOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330223",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330223",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A330243",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330243",
+      "jasc_code": "5347",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "A330302",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "2140",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5230",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5270",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5270",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5270",
+      "part_number": "UNKNOWNUNKNOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5330",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "A330323",
+      "jasc_code": "5712",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "A330941",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A330941",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "A350941",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "8"
+    },
+    {
+      "count": 1,
+      "model": "AS350B3",
+      "jasc_code": "5315",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "AS350B3",
+      "jasc_code": "5510",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "AW189",
+      "jasc_code": "2400",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "2100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "2150",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "2700",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "2700",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "2840",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "5620",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD1001A10",
+      "jasc_code": "5754",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BD7001A10",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "BK117C2",
+      "jasc_code": "6240",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL600*",
+      "jasc_code": "5220",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "3200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "3232",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "3421",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "5313",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "5347",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002B19",
+      "jasc_code": "5610",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002C10",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "CL6002C10",
+      "jasc_code": "5311",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002C10",
+      "jasc_code": "5512",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002C10",
+      "jasc_code": "7830",
+      "part_number": "UNKNOWNUNKNOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002D24",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "CL6002D24",
+      "jasc_code": "5542",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EC130T2",
+      "jasc_code": "5312",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EC130T2",
+      "jasc_code": "6310",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB135LR",
+      "jasc_code": "5330",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "2120",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "2150",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "3150",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "3230",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "5300",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "11"
+    },
+    {
+      "count": 1,
+      "model": "EMB145LR",
+      "jasc_code": "5420",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145XR",
+      "jasc_code": "2800",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145XR",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145XR",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB145XR",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "EMB145XR",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "EMB505",
+      "jasc_code": "3220",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "EMB550",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170100SU",
+      "jasc_code": "5300",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "2120",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "3230",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "3600",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "5321",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ170200LR",
+      "jasc_code": "7721",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "2100",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5310",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5330",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5330",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "2"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5400",
+      "part_number": "UNK",
+      "sdr_record_count": "4"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5410",
+      "part_number": "UNKNOW",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5710",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5720",
+      "part_number": "UNK",
+      "sdr_record_count": "5"
+    },
+    {
+      "count": 1,
+      "model": "ERJ190100IGW",
+      "jasc_code": "5730",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "GULFSTREAMGV",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "2100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "3241",
+      "part_number": "UKNNOWN",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "3350",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "3"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "3350",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "3350",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "3620",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "5100",
+      "part_number": "NONE",
+      "sdr_record_count": "9"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "5210",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "5210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "5300",
+      "part_number": "NONE",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "MD11F",
+      "jasc_code": "5400",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "P2012",
+      "jasc_code": "5500",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "PC12",
+      "jasc_code": "7510",
+      "part_number": "UNK",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "SA227AC",
+      "jasc_code": "7200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "SF50",
+      "jasc_code": "2820",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "SF50",
+      "jasc_code": "5100",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "__NA__",
+      "jasc_code": "3210",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "__NA__",
+      "jasc_code": "3230",
+      "part_number": "NOTENTERED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "__NA__",
+      "jasc_code": "5200",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "__NA__",
+      "jasc_code": "5300",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    },
+    {
+      "count": 1,
+      "model": "__NA__",
+      "jasc_code": "5312",
+      "part_number": "NOTREPORTED",
+      "sdr_record_count": "1"
+    }
+  ]
+}
