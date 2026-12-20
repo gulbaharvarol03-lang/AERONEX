@@ -4,7 +4,7 @@ import pandas as pd
 
 from modules.part_identifiers import is_placeholder_identifier
 
-def link(reports, pairs):
+def link(reports, pairs, progress=None):
     key='OperatorControlNumber_normalized'
     cols=[key,'available_at_utc','event_date','AircraftMake_normalized','AircraftSerialNumber_normalized','RegistryNNumber_normalized','JASCCode_normalized','PartNumber','ComponentPartNumber']
     d=reports[cols].copy()
@@ -13,7 +13,12 @@ def link(reports, pairs):
     if not set(pairs.report_id).union(pairs.prior_report_id).issubset(d.index): raise ValueError('Unknown report ID')
     rows=[]
     filtered=[]
-    for p in pairs.itertuples(index=False):
+    total=len(pairs)
+    if progress is not None:
+        progress(0,total)
+    for count,p in enumerate(pairs.itertuples(index=False),1):
+        if progress is not None and count>1 and (count-1)%500==0:
+            progress(count-1,total)
         q=d.loc[p.report_id]; h=d.loc[p.prior_report_id]
         identity=cols[3:7]
         if q[identity].isna().any() or h[identity].isna().any() or not q[identity].eq(h[identity]).all(): raise ValueError('Identity mismatch')
@@ -26,6 +31,8 @@ def link(reports, pairs):
                 filtered.append((field, str(v).strip().upper()))
                 continue
             rows.append(dict(report_id=p.report_id,prior_report_id=p.prior_report_id,similarity=p.similarity,field=field,part_identifier=str(v).strip(),status='historical_candidate_only'))
+    if progress is not None:
+        progress(total,total)
     result = pd.DataFrame(rows,columns=['report_id','prior_report_id','similarity','field','part_identifier','status'])
     result.attrs['filtered_placeholder_rows'] = len(filtered)
     result.attrs['filtered_placeholder_values'] = dict(Counter(value for _, value in filtered))
