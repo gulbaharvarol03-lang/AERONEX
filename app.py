@@ -12,6 +12,11 @@ def _csv_with_bom(frame: pd.DataFrame) -> bytes:
 
 
 st.set_page_config(page_title="AERONEX | Research Dashboard", page_icon="✈️", layout="wide")
+lang=st.sidebar.radio("Language / Dil", ["TR","EN"], horizontal=True)
+def tr(t,e):
+    return t if lang=="TR" else e
+st.sidebar.markdown("## AERONEX")
+mode=st.sidebar.radio(tr("Çalışma alanı","Workspace"),[tr("Jüri demosu","Research demo"),tr("Canlı analiz","Live analysis")],index=1)
 st.markdown("""<style>
 .stApp {background: #0B1423; color: #E8F0FA;}
 [data-testid="stHeader"] {background: #0B1423;}
@@ -23,17 +28,28 @@ st.markdown("""<style>
 .aero-hero h1 {color:#E8F0FA; letter-spacing: 5px; margin:0;}
 .aero-hero p {color:#8DBBD0; margin:6px 0;}
 </style>
-<div class="aero-hero"><p>AVIATION RESEARCH / DECISION SUPPORT</p><h1>✈ AERONEX</h1><p>Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.</p></div>""", unsafe_allow_html=True)
-st.info("Araştırma prototipi • Operasyonel bakım kararı vermez.")
-with st.expander("Jüri demosu | Önceden doğrulanmış araştırma sonuçları", expanded=True):
+<div class="aero-hero"><p>AVIATION RESEARCH / DECISION SUPPORT</p><h1><svg width="48" height="48" viewBox="0 0 48 48" style="vertical-align:middle" aria-hidden="true"><path d="M4 40L24 5L44 40H34L24 21L14 40Z" fill="#55CBEA"/><path d="M10 30L38 30" stroke="#E8F0FA" stroke-width="3"/></svg> AERONEX</h1><p></p></div>""", unsafe_allow_html=True)
+st.caption(tr("Doğru parça. Doğru uçak. Doğru yer. Doğru zaman.","Right part. Right aircraft. Right place. Right time."))
+st.info(tr("Araştırma prototipi • Operasyonel bakım kararı vermez.","Research prototype • Not for operational maintenance decisions."))
+if mode == tr("Jüri demosu","Research demo"):
+    st.subheader(tr("Arşivlenmiş araştırma sonuçları","Archived research results"))
     st.caption("Arşivlenmiş araştırma özeti — canlı hesaplama değildir. FAA 2023–2026 ve BTS Aralık 2025 farklı kaynak dönemleridir.")
     for col, label, value in zip(st.columns(4), ["FAA bildirimi","Benzer rapor çifti","Katalog eşleşmesi","Yerde kalış aralığı"], ["253.854","68.972","386","556.335"]):
         col.metric(label,value)
-    st.bar_chart(pd.DataFrame({"Rapor çifti":[23390,24211,21371]},index=["2024","2025","2026"]))
+    left,right=st.columns(2)
+    with left:
+        st.caption(tr("Yıllara göre rapor çiftleri","Report pairs by year"))
+        st.bar_chart(pd.DataFrame({"Pairs":[23390,24211,21371]},index=["2024","2025","2026"]),height=230)
+    with right:
+        st.caption(tr("386 katalog eşleşmesinin ön filtresi","Preliminary screen of 386 catalog matches"))
+        st.bar_chart(pd.DataFrame({"Rows":[257,129]},index=[tr("Ön filtreyi geçen","Passed screen"),tr("Diğer","Other")]),height=230)
     st.caption("2026 kısmi veri anlık görüntüsüdür; yıllık trend çıkarımı yapılmamalıdır.")
     st.warning("Operasyonel optimizasyona hazır kayıt: 0. Uzman doğrulaması ve gerçek görev/lojistik kanıtları eksik.")
     st.markdown("[FAA SDR](https://external.apic4e.faa.gov/sdrs/retrieve/SDR-2026.csv) · [BTS uçuş verisi](https://transtats.bts.gov/) · [Yöntem ve kılavuz](https://github.com/gulbaharvarol03-lang/AERONEX/blob/main/README.md)")
-st.subheader("Canlı veri analizi")
+    st.stop()
+st.subheader(tr("Canlı veri analizi","Live data analysis"))
+if lang=="EN":
+    st.caption("English navigation preview; detailed analysis controls and warnings remain in Turkish.")
 st.caption("Aşağıdaki sonuçlar yalnızca bu oturumda yüklediğiniz gerçek dosyalardan hesaplanır.")
 repeat, stock, slot, overview = st.tabs(["AeroRepeat","AeroStock","AeroSlot","Genel değerlendirme"])
 with repeat:
