@@ -16,7 +16,7 @@ lang=st.sidebar.radio("Language / Dil", ["TR","EN"], horizontal=True)
 def tr(t,e):
     return t if lang=="TR" else e
 st.sidebar.markdown("## AERONEX")
-mode=st.sidebar.radio(tr("Çalışma alanı","Workspace"),[tr("Jüri demosu","Research demo"),tr("Canlı analiz","Live analysis")],index=1)
+mode=st.sidebar.radio(tr("Çalışma alanı","Workspace"),[tr("Jüri demosu","Research demo"),tr("Canlı analiz","Live analysis")],index=0)
 st.markdown("""<style>
 .stApp {background: #0B1423; color: #E8F0FA;}
 [data-testid="stHeader"] {background: #0B1423;}
@@ -104,8 +104,8 @@ with repeat:
         threshold=st.slider("Görüntüleme için en düşük benzerlik",0.0,1.0,0.0,0.05)
         visible=result[result.similarity.ge(threshold)]
         st.metric("Filtrelenen görünümdeki çiftler",len(visible))
-        st.bar_chart(result.groupby("submission_year").size())
-        st.dataframe(visible.head(1000))
+        st.bar_chart(visible.groupby("submission_year").size(),height=230)
+        st.dataframe(visible.head(1000),column_config={"report_id":"Rapor kimliği","prior_report_id":"Önceki rapor","submission_year":"Bildirim yılı","similarity":"Benzerlik","candidate_count":"Aday sayısı"})
         st.download_button("Sonuç CSV",result.to_csv(index=False),"repeat.csv")
         st.download_button("Geçmiş parça adayları CSV",parts.to_csv(index=False),"stock_candidates.csv")
 with stock:
@@ -121,7 +121,11 @@ with stock:
         try:
             from modules.aerostock import analyze_parts
             f.seek(0)
-            result=analyze_parts(pd.read_csv(f,dtype=str,low_memory=False))
+            reports=pd.read_csv(f,dtype=str,low_memory=False)
+            from modules.aerostock import _find_col
+            if not _find_col(reports,["AircraftModel","Model","ACFT_MODEL"]) or not _find_col(reports,["JASCCode","JASC_CODE","JASC"]):
+                raise ValueError("FAA SDR dosyası gerekli: uçak modeli ve JASC sütunları eksik. Tedarikçi CSV dosyasını aşağıdaki envanter alanına yükleyin.")
+            result=analyze_parts(reports)
             st.session_state["stock_result"]=result
         except Exception as e:
             st.error(str(e))
